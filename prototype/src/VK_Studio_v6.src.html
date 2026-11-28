@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f8fb">
+<meta name="description" content="VK Studio by VKFOTOGRAF — personalised invitations and beautifully finished portraits.">
+<title>VK Studio — Invitations &amp; Photo Studio</title>
+<!-- THEME BOOT: runs before first paint and is independent of all application code. -->
+<script>(function(){var t=null;try{t=localStorage.getItem('vk-studio-theme')}catch(e){}if(t!=='light'&&t!=='dark'){try{t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){t='light'}}document.documentElement.setAttribute('data-theme',t)})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+Devanagari:wght@500;600&family=Noto+Serif+Kannada:wght@500;600&family=Noto+Serif+Tamil:wght@500;600&family=Noto+Serif+Telugu:wght@500;600&display=swap">
+<style>
+/* ---------- Design tokens (V5 palette, refined) ---------- */
+:root{color-scheme:light;--bg:#f7f8fb;--ink:#151a25;--muted:#576071;--surface:#fff;--soft:#eef1f6;--line:#dce1ea;--line-strong:#c4cbd8;--accent:#243e70;--accent-soft:#e6ecf7;--on:#fff;--gold:#9a6f3e;--danger:#a33a2b;--shadow:0 1px 2px #17294b0d,0 10px 30px #17294b0f;--radius:16px;--radius-sm:10px;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#111318;--ink:#f3f4f7;--muted:#aab3c3;--surface:#1b1f28;--soft:#242a35;--line:#323a49;--line-strong:#465064;--accent:#b2c9ff;--accent-soft:#25314a;--on:#13213d;--gold:#e2bc86;--danger:#ff9d8f;--shadow:0 1px 2px #0004,0 10px 30px #0003}
+/* No-JavaScript fallback: the native radios still switch the theme. */
+:root:not([data-theme]):has(#themeDark:checked){color-scheme:dark;--bg:#111318;--ink:#f3f4f7;--muted:#aab3c3;--surface:#1b1f28;--soft:#242a35;--line:#323a49;--line-strong:#465064;--accent:#b2c9ff;--accent-soft:#25314a;--on:#13213d;--gold:#e2bc86;--danger:#ff9d8f;--shadow:0 1px 2px #0004,0 10px 30px #0003}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+img,canvas{max-width:100%}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--accent);color:var(--on);padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* ---------- Header ---------- */
+.site-head{border-bottom:1px solid var(--line);background:var(--bg)}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:76px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;min-width:0}
+.brand-mark{flex:none;width:50px;height:50px;border-radius:12px;background:#fbf8f1;border:1px solid #e7e0d0;display:grid;place-items:center;overflow:hidden}
+.brand-mark img{width:44px;height:auto;display:block}
+.wordmark{display:flex;flex-direction:column;line-height:1}
+.wordmark b{font-size:26px;font-weight:750;letter-spacing:-.045em;white-space:nowrap}
+.wordmark b span{font-weight:400}
+.wordmark small{margin-top:6px;font-size:9.5px;letter-spacing:.2em;color:var(--muted);font-weight:600}
+.theme-switch{margin:0;padding:3px;border:1px solid var(--line);border-radius:12px;background:var(--soft);display:flex;gap:2px;min-width:0;flex:none}
+.theme-switch label{position:relative;display:grid;place-items:center;min-height:42px;min-width:56px;cursor:pointer;font-size:13px;font-weight:600;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border-radius:9px}
+.theme-switch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+.theme-switch span{display:flex;align-items:center;gap:6px;padding:8px 10px;border-radius:9px;pointer-events:none;color:var(--muted)}
+.theme-switch svg{width:15px;height:15px}
+.theme-switch input:checked+span{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px #0002}
+.theme-switch input:focus-visible+span{outline:3px solid var(--accent);outline-offset:1px}
+
+/* ---------- Buttons & forms ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 20px;border-radius:10px;border:1px solid transparent;font-weight:650;font-size:15px;text-decoration:none;line-height:1.2;touch-action:manipulation;transition:filter .15s,background .15s,border-color .15s}
+.btn-primary{background:var(--accent);color:var(--on)}
+.btn-primary:hover{filter:brightness(1.12)}
+.btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--line-strong)}
+.btn-secondary:hover{background:var(--soft)}
+.btn-quiet{display:inline-flex;align-items:center;background:none;border:0;color:var(--accent);padding:10px 0;min-height:44px;font-weight:600;text-decoration:none}
+.btn-quiet:hover{text-decoration:underline}
+.btn[disabled]{opacity:.5;cursor:not-allowed;filter:none}
+.btn-wide{width:100%}
+.field{display:block;margin-top:16px}
+.field>span{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:600;margin-bottom:6px}
+.field>span em{font-style:normal;font-weight:400;color:var(--muted);font-size:13px}
+input[type=text],input[type=date],input[type=time],select,textarea{width:100%;min-height:48px;padding:11px 13px;background:var(--bg);color:var(--ink);border:1px solid var(--line-strong);border-radius:10px;font-size:16px;-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 21px,calc(100% - 15px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:38px}
+textarea{resize:vertical;min-height:84px;line-height:1.45}
+input:focus,select,textarea:focus{outline-color:var(--accent)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row2 .field{min-width:0}
+input[type=date],input[type=time]{min-width:0;display:block}
+input[type=range]{width:100%;accent-color:var(--accent);min-height:36px}
+
+/* ---------- Home ---------- */
+.hero{text-align:center;padding:64px 0 44px}
+.eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:700}
+.hero h1{font-weight:750;letter-spacing:-.055em;font-size:clamp(38px,6vw,74px);line-height:1.05;margin:16px auto 18px;max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--muted);max-width:520px;margin:auto;font-size:17px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.choice{display:grid;grid-template-columns:46% 54%;min-height:280px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.art{position:relative;display:grid;place-items:center;overflow:hidden;min-height:220px}
+.inv-art{background:linear-gradient(135deg,#ebe2d6,#c9b8a2)}
+.inv-art::before{content:"";position:absolute;width:150px;height:196px;background:#5e536a;border:2px solid #d6c2a3;border-radius:4px;transform:translate(40px,6px) rotate(11deg);box-shadow:8px 12px 24px #0002}
+.paper{position:relative;width:146px;height:196px;transform:rotate(-7deg);background:#fff8ea;color:#614d37;border:1px solid #b8995f;outline:1px solid #b8995f;outline-offset:-9px;text-align:center;padding:32px 12px;box-shadow:16px 18px 28px #6d573a40;font:20px/1.15 var(--serif)}
+.paper b{display:block;font-weight:600;margin:16px 0}
+.paper small{display:block;font:600 8px var(--sans);letter-spacing:.2em}
+.photo-art{background:linear-gradient(135deg,#d9dee8,#b5bfd1)}
+.photo-art svg{width:220px;max-width:88%;height:auto;filter:drop-shadow(10px 12px 12px #2a344a30)}
+.art-label{position:absolute;bottom:12px;right:12px;font-size:10.5px;font-weight:600;letter-spacing:.04em;color:#2c3444;background:#fffc;border-radius:20px;padding:4px 10px}
+.info{padding:28px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.info h3{font-size:24px;letter-spacing:-.03em;font-weight:700}
+.info p{color:var(--muted);font-size:15px;margin:6px 0 22px}
+.info .btn{justify-content:space-between}
+.trust{display:flex;justify-content:center;gap:10px 28px;flex-wrap:wrap;color:var(--muted);font-size:13px;padding:26px 0;border-bottom:1px solid var(--line)}
+.trust span{display:inline-flex;align-items:center;gap:7px}
+.trust svg{width:16px;height:16px;color:var(--accent);flex:none}
+.section{padding:36px 0 8px}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:16px}
+h2{font-size:clamp(25px,3vw,32px);letter-spacing:-.04em;font-weight:700;line-height:1.15}
+[tabindex="-1"]:focus{outline:none}
+.lead{color:var(--muted);margin-top:6px}
+
+/* ---------- Chips & template gallery ---------- */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}.chips::-webkit-scrollbar{display:none}.chips::after{content:"";flex:none;width:24px}
+.chip{flex:none;min-height:42px;padding:9px 16px;border-radius:100px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;white-space:nowrap}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.templates{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}
+.tcard{display:flex;flex-direction:column;text-align:left;padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);color:var(--ink);min-width:0;transition:border-color .15s,transform .15s}
+.tcard:hover{border-color:var(--accent);transform:translateY(-2px)}
+.tcard canvas{width:100%;height:auto;aspect-ratio:3/4;border-radius:8px;display:block;background:var(--soft)}
+.tname{font-weight:650;font-size:15px;margin-top:10px;padding:0 2px}
+.tocc{font-size:12.5px;color:var(--muted);padding:0 2px 2px}
+.tcard[aria-current="true"]{border:2px solid var(--accent);padding:9px}
+.count{font-size:13px;color:var(--muted);margin:2px 0 14px}
+
+/* ---------- Flows ---------- */
+.view[hidden]{display:none!important}
+.flow-top{padding:18px 0 4px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.steps{list-style:none;display:flex;gap:8px;margin:22px 0 26px;padding:0;counter-reset:s}
+.steps li{flex:1;min-width:0;border-top:3px solid var(--line);padding-top:8px;color:var(--muted);font-size:13px;font-weight:600;counter-increment:s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.steps li::before{content:counter(s) ". "}
+.steps li.done{border-color:var(--line-strong);color:var(--ink)}
+.steps li.active{border-color:var(--accent);color:var(--accent)}
+.editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);min-width:0}
+.panel h3{font-size:19px;letter-spacing:-.02em}
+.panel-sub{font-size:13px;color:var(--muted);margin-top:4px}
+.preview{position:sticky;top:16px;background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:grid;place-items:center;min-width:0}
+.preview canvas{width:100%;max-width:520px;height:auto;aspect-ratio:3/4;max-height:calc(100vh - 80px);object-fit:contain;border-radius:6px;box-shadow:0 18px 40px #0f182a2b;display:block}
+.preview-cap{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.actions>.btn{flex:1 1 180px}
+.notice{font-size:13px;color:var(--muted);margin-top:14px;line-height:1.5}
+.notice strong{color:var(--ink);font-weight:600}
+.status{min-height:22px;color:var(--accent);font-size:14px;font-weight:600;margin-top:12px}
+.status.err{color:var(--danger)}
+.photo-chip{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-top:8px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-size:14px}
+.photo-chip canvas{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
+.photo-chip span{flex:1;min-width:0}
+.photo-chip button{min-height:40px}
+.file-btn{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:1px dashed var(--line-strong);border-radius:10px;background:var(--bg);font-size:15px;font-weight:600;color:var(--accent);cursor:pointer;text-align:center;padding:10px}
+.file-btn input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.file-btn:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.banner{display:flex;gap:10px;align-items:center;background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:16px}
+.banner[hidden]{display:none}
+.share-list{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:13.5px;color:var(--muted)}
+.share-list li{display:flex;gap:8px;align-items:flex-start}
+.pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:100px;background:var(--soft);color:var(--muted);border:1px solid var(--line);white-space:nowrap}
+
+/* ---------- Photo Studio ---------- */
+.photo-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);grid-template-areas:"up stage" "styles stage";gap:20px 28px;align-items:start}
+.p-up{grid-area:up}.p-styles{grid-area:styles}.p-stage{grid-area:stage;position:sticky;top:16px}
+.drop{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 16px;border:1.5px dashed var(--line-strong);border-radius:14px;background:var(--bg);text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.drop:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.drop svg{width:28px;height:28px;color:var(--accent)}
+.drop strong{font-size:16px}
+.drop span{font-size:13px;color:var(--muted)}
+.style-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px;margin-top:14px}
+.style{display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:7px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:0}
+.style canvas{width:100%;aspect-ratio:4/3;height:auto;border-radius:7px;display:block;background:var(--soft)}
+.style b{font-size:13.5px;margin-top:7px;line-height:1.25}
+.style small{font-size:11.5px;color:var(--muted);line-height:1.35;margin-top:2px}
+.style[aria-pressed="true"]{border:2px solid var(--accent);padding:6px;background:var(--accent-soft)}
+.style:disabled{cursor:not-allowed;opacity:.55}
+.planned-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.planned-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.stage-box{background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-width:0}
+.seg{display:inline-flex;padding:3px;gap:2px;border-radius:10px;background:var(--surface);border:1px solid var(--line);margin-bottom:12px}
+.seg button{min-height:40px;padding:6px 14px;border:0;border-radius:8px;background:none;color:var(--muted);font-weight:600;font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on)}
+.stage{position:relative;margin:0 auto;width:min(100%,calc(68vh * var(--ratio,1.333)));aspect-ratio:var(--ratio,1.333);border-radius:10px;overflow:hidden;background:#0d0f14;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .divider{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 0 1px #0003;left:50%;transform:translateX(-1px);pointer-events:none}
+.stage .divider::after{content:"";position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:#fff;box-shadow:0 2px 10px #0005;background-image:linear-gradient(90deg,transparent 13px,#243e70 13px,#243e70 15px,transparent 15px,transparent 23px,#243e70 23px,#243e70 25px,transparent 25px)}
+.stage input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.stage .tag{position:absolute;top:10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#0009;color:#fff;padding:4px 9px;border-radius:100px;pointer-events:none}
+.tag-b{left:10px}.tag-a{right:10px}
+.stage[data-mode="before"] .tag-a,.stage[data-mode="after"] .tag-b,.stage:not([data-mode="compare"]) .divider,.stage:not([data-mode="compare"]) input[type=range]{display:none}
+.stage-empty{display:grid;place-items:center;text-align:center;min-height:340px;color:var(--muted);padding:24px;border:1.5px dashed var(--line-strong);border-radius:10px}
+.stage-empty svg{width:64px;height:64px;opacity:.6;margin:0 auto 10px;display:block}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:10px}
+
+/* ---------- Footer ---------- */
+.site-foot{border-top:1px solid var(--line);margin-top:56px}
+.site-foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:14px;padding-bottom:max(14px,env(safe-area-inset-bottom));font-size:13px;color:var(--muted)}
+.studio-link{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;min-height:44px;padding:0 4px;font-size:12.5px}
+.studio-link:hover{color:var(--ink)}
+.studio-link svg{width:13px;height:13px}
+
+/* ---------- Responsive ---------- */
+@media(max-width:420px){.steps li:not(.active){flex:0 0 34px;font-size:0}.steps li:not(.active)::before{font-size:12px;content:counter(s)}.steps li.active{flex:1}}
+@media(max-width:1000px){.choice{grid-template-columns:1fr;min-height:0}.art{min-height:220px}}
+@media(max-width:900px){.editor{grid-template-columns:1fr}.preview{position:static;order:-1;padding:14px}.preview canvas{max-height:56vh;width:auto;max-width:100%}.photo-layout{grid-template-columns:1fr;grid-template-areas:"up" "stage" "styles"}.p-stage{position:static}}
+@media(max-width:700px){
+ .site-head .wrap{min-height:64px}
+ .brand{gap:9px}.brand-mark{width:42px;height:42px;border-radius:10px}.brand-mark img{width:37px}
+ .wordmark b{font-size:22px}.wordmark small{font-size:8px;margin-top:5px}
+ .theme-switch label{min-width:46px;min-height:40px}.theme-switch span{padding:7px 8px;font-size:12px}
+ .hero{padding:38px 0 28px}.hero p{font-size:15px}
+ .choices{grid-template-columns:1fr;gap:14px}
+ .choice{grid-template-columns:118px minmax(0,1fr);min-height:172px;border-radius:14px}
+ .art{min-height:172px}
+ .paper{transform:rotate(-7deg) scale(.56)}.inv-art::before{transform:translate(22px,2px) rotate(11deg) scale(.56)}
+ .photo-art svg{width:128px}.art-label{display:none}
+ .info{padding:16px 14px}.info h3{font-size:19px}.info p{font-size:14px;margin:4px 0 12px}
+ .info .btn{min-height:46px;padding:10px 14px;font-size:14px}
+ .trust{font-size:12px;gap:8px 16px;padding:18px 0}
+ .section{padding-top:26px}
+ .templates{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .tcard{padding:7px;border-radius:12px}.tcard[aria-current="true"]{padding:6px}
+ .tname{font-size:14px;margin-top:8px}.tocc{font-size:12px}
+ .steps{gap:5px;margin:16px 0 20px}.steps li{font-size:11.5px}
+ .panel{padding:18px}
+ .row2{grid-template-columns:1fr 1fr;gap:10px}
+ .stage{width:100%;max-height:none}
+ .style-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:360px){.wordmark small{display:none}.theme-switch span svg{display:none}.row2{grid-template-columns:1fr}.choice{grid-template-columns:96px minmax(0,1fr)}.paper{transform:rotate(-7deg) scale(.46)}.inv-art::before{transform:translate(16px,2px) rotate(11deg) scale(.46)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+ <div class="wrap">
+  <a class="brand" href="#home" aria-label="VK Studio by VKFOTOGRAF — home">
+   <span class="brand-mark"><img src="__LOGO__" alt="" width="44" height="34"></span>
+   <span class="wordmark"><b>VK <span>Studio</span></b><small>BY VKFOTOGRAF</small></span>
+  </a>
+  <fieldset class="theme-switch">
+   <legend class="sr-only">Appearance</legend>
+   <label><input type="radio" name="appearance" value="light" id="themeLight" checked><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>Light</span></label>
+   <label><input type="radio" name="appearance" value="dark" id="themeDark"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>Dark</span></label>
+  </fieldset>
+ </div>
+</header>
+<!-- THEME CONTROL: self-contained; works even if the application script fails. -->
+<script>(function(){var root=document.documentElement,KEY='vk-studio-theme';function radios(){return document.querySelectorAll('input[name="appearance"]')}function sync(){var t=root.getAttribute('data-theme')==='dark'?'dark':'light',r=radios();for(var i=0;i<r.length;i++){r[i].checked=(r[i].value===t)}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',t==='dark'?'#111318':'#f7f8fb')}}function set(t){root.setAttribute('data-theme',t);try{localStorage.setItem(KEY,t)}catch(e){}sync()}var r=radios();for(var i=0;i<r.length;i++){r[i].addEventListener('change',function(e){if(e.target.checked){set(e.target.value)}})}window.addEventListener('pageshow',sync);window.addEventListener('storage',function(e){if(e.key===KEY&&(e.newValue==='light'||e.newValue==='dark')){root.setAttribute('data-theme',e.newValue);sync()}});sync()})();</script>
+
+<main id="main" class="wrap">
+<!-- ================= HOME ================= -->
+<section class="view" id="v-home" aria-labelledby="homeTitle">
+ <div class="hero">
+  <div class="eyebrow">Your creative studio</div>
+  <h1 id="homeTitle" tabindex="-1">Create for the <em>moments</em> that matter.</h1>
+  <p>Personalised invitations and beautifully finished portraits. Simple from start to finish.</p>
+ </div>
+ <div class="choices">
+  <article class="choice">
+   <div class="art inv-art" aria-hidden="true"><div class="paper"><small>YOU ARE INVITED</small><b>A beautiful<br>beginning</b><small>CELEBRATE WITH US</small></div><span class="art-label">10 occasions</span></div>
+   <div class="info">
+    <h3>Create an invitation</h3>
+    <p>Choose a design, add your details, then download or share.</p>
+    <a class="btn btn-primary btn-wide" href="#invitations">Explore invitations <span aria-hidden="true">→</span></a>
+   </div>
+  </article>
+  <article class="choice">
+   <div class="art photo-art" aria-hidden="true">
+    <svg viewBox="0 0 240 220"><defs><linearGradient id="pg"><stop stop-color="#c4ac89"/><stop offset="1" stop-color="#665645"/></linearGradient></defs><rect fill="url(#pg)" height="196" rx="5" width="170" x="35" y="12"/><path d="M53 208Q55 142 120 139Q185 142 190 208" fill="#2c3b35"/><ellipse cx="120" cy="94" fill="#b9805d" rx="43" ry="55"/><path d="M76 100Q58 22 121 28Q182 31 162 105L148 64Q117 77 85 68Z" fill="#332a26"/><path d="M96 98h13m22 0h13" stroke="#433329" stroke-linecap="round" stroke-width="3"/><path d="M110 124Q120 130 130 124" fill="none" stroke="#794c3d" stroke-width="2"/><path d="M120 12V208" stroke="#fff" stroke-opacity=".85" stroke-width="1.5"/><circle cx="120" cy="169" fill="#e8d7bc" r="11"/><path d="M115 169h10" stroke="#584c3a"/></svg>
+    <span class="art-label">Before · After</span>
+   </div>
+   <div class="info">
+    <h3>Retouch a photo</h3>
+    <p>Give your favourite portrait a beautiful, natural finish.</p>
+    <a class="btn btn-primary btn-wide" href="#photo">Start photo editing <span aria-hidden="true">→</span></a>
+   </div>
+  </article>
+ </div>
+ <div class="trust">
+  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Simple to use</span>
+  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Preview before you download</span>
+  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Photos stay on your device</span>
+ </div>
+ <div class="section">
+  <div class="section-head"><div><h2>Find your occasion</h2><p class="lead">Original designs for every celebration.</p></div></div>
+  <div class="chips" id="homeChips" role="group" aria-label="Occasions"></div>
+  <div class="templates" id="homeTemplates"></div>
+  <div style="text-align:center;margin-top:22px"><a class="btn btn-secondary" href="#invitations">See all designs</a></div>
+ </div>
+</section>
+
+<!-- ================= INVITATIONS: CHOOSE ================= -->
+<section class="view" id="v-invitations" hidden aria-labelledby="invTitle">
+ <div class="flow-top"><a class="btn-quiet" href="#home">← Home</a></div>
+ <h2 id="invTitle" tabindex="-1">Create an invitation</h2>
+ <p class="lead">Choose your occasion and a design you love.</p>
+ <ol class="steps"><li class="active" aria-current="step">Choose</li><li>Personalise</li><li>Preview</li><li>Download</li></ol>
+ <div class="banner" id="photoReady" hidden role="status"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/></svg><span>Your enhanced photo is ready. Choose a design to place it in.</span></div>
+ <div class="chips" id="filterChips" role="group" aria-label="Filter by occasion"></div>
+ <p class="count" id="tplCount" aria-live="polite"></p>
+ <div class="templates" id="gallery"></div>
+</section>
+
+<!-- ================= INVITATIONS: PERSONALISE ================= -->
+<section class="view" id="v-edit" hidden aria-labelledby="editTitle">
+ <div class="flow-top"><a class="btn-quiet" href="#invitations">← Change design</a></div>
+ <h2 id="editTitle" tabindex="-1">Make it yours</h2>
+ <p class="lead" id="editSub"></p>
+ <ol class="steps"><li class="done">Choose</li><li class="active" aria-current="step">Personalise</li><li>Preview</li><li>Download</li></ol>
+ <div class="editor">
+  <form class="panel" id="invForm" novalidate>
+   <label class="field"><span>Language</span>
+    <select id="fLang">
+     <option value="en">English</option><option value="te">తెలుగు · Telugu</option><option value="hi">हिन्दी · Hindi</option><option value="ta">தமிழ் · Tamil</option><option value="kn">ಕನ್ನಡ · Kannada</option>
+    </select>
+   </label>
+   <label class="field"><span>Heading <em id="cEyebrow"></em></span><input type="text" id="fEyebrow" maxlength="48" autocomplete="off"></label>
+   <label class="field"><span>Names or event title <em id="cTitle"></em></span><input type="text" id="fTitle" maxlength="60" autocomplete="off"></label>
+   <label class="field"><span>Message <em id="cMessage"></em></span><textarea id="fMessage" maxlength="140" rows="3"></textarea></label>
+   <div class="row2">
+    <label class="field"><span>Date</span><input type="date" id="fDate"></label>
+    <label class="field"><span>Time</span><input type="time" id="fTime"></label>
+   </div>
+   <label class="field"><span>Venue <em id="cVenue"></em></span><input type="text" id="fVenue" maxlength="80" autocomplete="off"></label>
+   <label class="field"><span>Hosted by <em id="cHost"></em></span><input type="text" id="fHost" maxlength="70" autocomplete="off"></label>
+   <div class="field"><span>Photo <em>optional</em></span>
+    <label class="file-btn" id="invFileBtn"><input type="file" id="fPhoto" accept="image/*"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add a photo</span></label>
+    <div class="photo-chip" id="invPhotoChip" hidden><canvas id="invThumb" width="80" height="80" aria-hidden="true"></canvas><span id="invPhotoLabel">Photo added</span><button type="button" class="btn-quiet" id="removePhoto">Remove</button></div>
+   </div>
+   <div class="status" id="editStatus" role="status"></div>
+   <div class="actions"><a class="btn btn-primary" href="#preview">Preview invitation <span aria-hidden="true">→</span></a></div>
+   <p class="notice">Type in any language — names and details in Telugu, Hindi, Tamil or Kannada script are supported. The language setting also translates the heading, default message and date.</p>
+  </form>
+  <div class="preview" aria-label="Live invitation preview">
+   <canvas id="card" width="1080" height="1440" role="img" aria-label="Live invitation preview"></canvas>
+   <p class="preview-cap">Live preview · updates as you type</p>
+  </div>
+ </div>
+</section>
+
+<!-- ================= INVITATIONS: PREVIEW & DOWNLOAD ================= -->
+<section class="view" id="v-preview" hidden aria-labelledby="prevTitle">
+ <div class="flow-top"><a class="btn-quiet" href="#edit">← Edit details</a></div>
+ <h2 id="prevTitle" tabindex="-1">Your invitation is ready</h2>
+ <ol class="steps"><li class="done">Choose</li><li class="done">Personalise</li><li class="active" aria-current="step">Preview</li><li id="stepDl">Download</li></ol>
+ <div class="editor">
+  <div class="preview"><canvas id="finalCard" width="1080" height="1440" role="img" aria-label="Final invitation"></canvas><p class="preview-cap">1080 × 1440 px · print size 5 × 6.67 in</p></div>
+  <div class="panel">
+   <h3>Download or share</h3>
+   <p class="panel-sub">High-resolution image for WhatsApp and social media, or a PDF for printing.</p>
+   <div class="actions">
+    <button class="btn btn-primary" id="dlPng" type="button">Download PNG</button>
+    <button class="btn btn-secondary" id="dlPdf" type="button">Download PDF</button>
+   </div>
+   <button class="btn btn-secondary btn-wide" id="shareBtn" type="button" style="margin-top:10px">Share invitation</button>
+   <div class="status" id="shareStatus" role="status"></div>
+   <p class="notice"><strong>Coming soon:</strong> interactive web invitations, guest names, RSVP, maps, countdown, music and animated openings.</p>
+  </div>
+ </div>
+</section>
+
+<!-- ================= PHOTO STUDIO ================= -->
+<section class="view" id="v-photo" hidden aria-labelledby="photoTitle">
+ <div class="flow-top"><a class="btn-quiet" href="#home">← Home</a></div>
+ <h2 id="photoTitle" tabindex="-1">Photo Studio</h2>
+ <p class="lead">Give your portrait a beautiful, natural finish.</p>
+ <ol class="steps" id="photoSteps"><li class="active" aria-current="step">Upload</li><li>Choose style</li><li>Preview</li><li>Download</li></ol>
+ <div class="photo-layout">
+  <div class="panel p-up">
+   <label class="drop" id="drop">
+    <input type="file" id="photoFile" accept="image/*">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+    <strong id="dropTitle">Choose a photo</strong>
+    <span>or drag it here · JPEG, PNG or WebP</span>
+   </label>
+   <p class="notice">Your photo is processed in this browser and is not uploaded anywhere.</p>
+  </div>
+  <div class="p-stage">
+   <div class="stage-box">
+    <div class="seg" role="group" aria-label="Comparison view" id="seg">
+     <button type="button" data-mode="compare" aria-pressed="true">Compare</button><button type="button" data-mode="before" aria-pressed="false">Before</button><button type="button" data-mode="after" aria-pressed="false">After</button>
+    </div>
+    <div class="stage-empty" id="stageEmpty"><div><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="12" width="52" height="40" rx="4"/><circle cx="22" cy="26" r="5"/><path d="M6 46l16-14 12 10 8-6 16 12"/></svg>Your before-and-after preview will appear here.</div></div>
+    <div class="stage" id="stage" data-mode="compare" hidden>
+     <canvas id="afterC"></canvas><canvas id="beforeC"></canvas>
+     <div class="divider" id="divider"></div>
+     <span class="tag tag-b">Before</span><span class="tag tag-a">After</span>
+     <input type="range" id="split" min="0" max="100" value="50" aria-label="Before and after comparison position">
+    </div>
+    <div class="meta"><span id="photoMeta"></span><span id="styleMeta"></span></div>
+   </div>
+  </div>
+  <div class="panel p-styles">
+   <h3>Choose a style</h3>
+   <p class="panel-sub">Colour and light finishes. Faces and features are never reshaped.</p>
+   <div class="style-grid" id="styles" role="group" aria-label="Photo styles"></div>
+   <label class="field"><span>Strength <em id="intOut">70%</em></span><input type="range" id="intensity" min="0" max="100" value="70"></label>
+   <div class="actions">
+    <button class="btn btn-primary" id="dlPhoto" type="button" disabled>Download photo</button>
+    <button class="btn btn-secondary" id="usePhoto" type="button" disabled>Use in an invitation</button>
+   </div>
+   <div class="status" id="photoStatus" role="status"></div>
+   <h3 style="margin-top:26px;font-size:16px">Professional finishes in development</h3>
+   <p class="panel-sub">AI-assisted retouching that preserves the person's identity. Not available in this preview.</p>
+   <ul class="planned-list" id="plannedList"></ul>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="site-foot">
+ <div class="wrap">
+  <span>© 2026 VKFOTOGRAF · VK Studio preview</span>
+  <a class="studio-link" href="VK_Studio_Workspace_v6.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Studio access</a>
+ </div>
+</footer>
+
+<script>
+'use strict';
+/* =====================================================================
+   VK Studio public prototype V6 — application script
+   Theme handling lives in its own script above and does not depend on this.
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const BW = 1080, BH = 1440;
+const SERIF = '"Cormorant Garamond","Noto Serif Telugu","Noto Serif Devanagari","Noto Serif Tamil","Noto Serif Kannada",Georgia,"Times New Roman",serif';
+const SANS = '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Telugu","Noto Sans Devanagari","Noto Sans Tamil","Noto Sans Kannada",Arial,sans-serif';
+
+/* ---------- Occasions & sample copy (data, not code) ---------- */
+const OCCASIONS = [
+ {id:'wedding', label:'Wedding', d:{eyebrow:'Together with their families', title:'Ananya & Arjun', message:'request the pleasure of your company as they begin their journey together', date:'2027-02-14', time:'18:30', venue:'Sri Lakshmi Gardens, Hyderabad', host:'With love, the Rao & Sharma families'}},
+ {id:'engagement', label:'Engagement', d:{eyebrow:'Save the date', title:'Meera & Karthik', message:'are getting engaged. Join us for the ring ceremony', date:'2027-01-24', time:'11:00', venue:'The Grand Ballroom, Chennai', host:'With best wishes, the Iyer family'}},
+ {id:'birthday', label:'Birthday', d:{eyebrow:"You're invited", title:'Aarav turns 5!', message:'Join us for cake, games and lots of fun', date:'2027-03-06', time:'16:00', venue:'Sunshine Party Hall, Bengaluru', host:'Hosted by Priya & Rahul'}},
+ {id:'housewarming', label:'Housewarming', d:{eyebrow:'Gruha Pravesham', title:'Our New Home', message:'Please join us for the housewarming ceremony followed by lunch', date:'2027-04-11', time:'07:30', venue:'Flat 402, Green Meadows, Vijayawada', host:'The Reddy family'}},
+ {id:'babyshower', label:'Baby shower', d:{eyebrow:'Baby shower', title:'Welcoming Little One', message:"Join us to celebrate Divya's baby shower and shower her with blessings", date:'2027-02-28', time:'10:30', venue:'Lotus Banquets, Pune', host:'With love, the Kumar family'}},
+ {id:'naming', label:'Naming ceremony', d:{eyebrow:'Naming ceremony', title:'Our Little Blessing', message:'Join us as we name our daughter and seek your blessings', date:'2027-03-20', time:'10:00', venue:'Our residence, Guntur', host:'Lakshmi & Suresh'}},
+ {id:'festival', label:'Festivals', d:{eyebrow:'Festive greetings', title:'Diwali Celebration', message:'Join us for an evening of lights, sweets and togetherness', date:'2027-10-29', time:'19:00', venue:'Community Hall, Ahmedabad', host:'The Mehta family'}},
+ {id:'religious', label:'Religious ceremony', d:{eyebrow:'With divine blessings', title:'Satyanarayana Vratham', message:'We warmly invite you and your family to the pooja and prasadam', date:'2027-01-15', time:'09:00', venue:'Our residence, Warangal', host:'Venkat & Sravani'}},
+ {id:'corporate', label:'Corporate', d:{eyebrow:"You're invited", title:'Leadership Summit 2027', message:'An evening of ideas, recognition and conversation', date:'2027-05-14', time:'17:30', venue:'International Convention Centre, Hyderabad', host:'Hosted by the Leadership Council'}},
+ {id:'special', label:'Special occasion', d:{eyebrow:'Join us to celebrate', title:'25 Years Together', message:'Celebrating the silver jubilee of Ravi & Sunita', date:'2027-06-12', time:'19:00', venue:'Lakeview Banquets, Hyderabad', host:'With love, their children'}}
+];
+const OCC = Object.fromEntries(OCCASIONS.map(o => [o.id, o]));
+
+/* ---------- Template registry: add a design by adding an entry ----------
+   layout  : one of the reusable renderers in LAYOUTS
+   c       : colour palette consumed by the renderer
+   Templates never contain code, so new designs need no engine changes. */
+const TEMPLATES = [
+ {id:'royal-maroon', name:'Royal Maroon', occasion:'wedding', layout:'frame', c:{bg:'#5d1f2f',bg2:'#3d1220',ink:'#f6e3bd',accent:'#d8b26a',muted:'#e8cfa0'}, dark:true},
+ {id:'ivory-arch', name:'Ivory Arch', occasion:'wedding', layout:'arch', c:{bg:'#efe6d6',bg2:'#e6d9c3',panel:'#fbf6ec',ink:'#4a2f22',accent:'#a8823f',muted:'#7a604b'}},
+ {id:'twilight-ring', name:'Twilight Promise', occasion:'engagement', layout:'arch', c:{bg:'#1d2541',bg2:'#141a31',panel:'#232c4b',ink:'#f2e7d2',accent:'#cdab6c',muted:'#c9bfae'}, dark:true},
+ {id:'rose-promise', name:'Rose Garden', occasion:'engagement', layout:'botanical', c:{bg:'#f6e8e4',bg2:'#f0dcd7',ink:'#5c2f36',accent:'#b5656f',leaf:'#7c8f6a',muted:'#8a5f63'}},
+ {id:'confetti-joy', name:'Confetti Joy', occasion:'birthday', layout:'confetti', c:{bg:'#fff4e6',bg2:'#ffe9d2',panel:'#ffffff',ink:'#2d3a5c',accent:'#e0794f',muted:'#5c6680',confetti:['#e0794f','#f2c14e','#5aa9a0','#7b6cc2','#e66b8f']}},
+ {id:'lavender-glow', name:'Lavender Glow', occasion:'birthday', layout:'modern', c:{bg:'#ece5f4',bg2:'#e3d9ef',ink:'#33254a',accent:'#7a5aa6',muted:'#5f5072'}},
+ {id:'mango-leaf', name:'Mango Leaf Toran', occasion:'housewarming', layout:'mandala', c:{bg:'#fbf3df',bg2:'#f4e7c7',ink:'#4f3510',accent:'#2f6b3d',accent2:'#d08a2a',muted:'#7b5d2e'}},
+ {id:'terracotta-home', name:'Terracotta Home', occasion:'housewarming', layout:'arch', c:{bg:'#ead8c4',bg2:'#dfc7ae',panel:'#f8eee2',ink:'#5e321c',accent:'#b0603a',muted:'#7d5640'}},
+ {id:'little-blessing', name:'Sage Blessing', occasion:'babyshower', layout:'botanical', c:{bg:'#eef3ec',bg2:'#e3ece0',ink:'#2f4a3a',accent:'#c79a5a',leaf:'#86a98f',muted:'#5c7365'}},
+ {id:'cradle-dreams', name:'Cradle Dreams', occasion:'naming', layout:'frame', c:{bg:'#f4f0e8',bg2:'#ebe4d6',ink:'#34425f',accent:'#c3a05a',muted:'#5f6b82'}},
+ {id:'festival-lights', name:'Festival of Lights', occasion:'festival', layout:'mandala', c:{bg:'#2b1138',bg2:'#1c0a26',ink:'#ffe2a3',accent:'#f2a93b',accent2:'#e4577a',muted:'#f0cf94'}, dark:true},
+ {id:'sacred-saffron', name:'Sacred Saffron', occasion:'religious', layout:'arch', c:{bg:'#fde9cc',bg2:'#f8d9ad',panel:'#fff6e8',ink:'#6e2a0c',accent:'#cf7a24',muted:'#8a4a22'}},
+ {id:'temple-mandala', name:'Temple Mandala', occasion:'religious', layout:'mandala', c:{bg:'#7a1d12',bg2:'#5a130b',ink:'#fde6b8',accent:'#e9b44c',accent2:'#f3d08a',muted:'#f2d19a'}, dark:true},
+ {id:'corporate-slate', name:'Executive Slate', occasion:'corporate', layout:'modern', c:{bg:'#f4f6f9',bg2:'#eaeef4',ink:'#142036',accent:'#2c4a80',muted:'#4b5872'}},
+ {id:'gala-noir', name:'Gala Noir', occasion:'corporate', layout:'frame', c:{bg:'#16181d',bg2:'#0e1013',ink:'#efe7d7',accent:'#c6a66b',muted:'#bfb6a4'}, dark:true},
+ {id:'golden-milestone', name:'Golden Milestone', occasion:'special', layout:'botanical', c:{bg:'#f7f1e5',bg2:'#efe5d1',ink:'#3a3224',accent:'#b08a4a',leaf:'#9a8a5a',muted:'#6b604c'}},
+ {id:'birthday-pastel', name:'Pastel Party', occasion:'birthday', layout:'confetti', c:{bg:'#eaf4f4',bg2:'#dcebeb',panel:'#ffffff',ink:'#233d4d',accent:'#3f8f8b',muted:'#58707d',confetti:['#f5a3b5','#a8d5ba','#ffd27f','#9ec9ec','#c6b2e8']}},
+ {id:'naming-moon', name:'Moon & Stars', occasion:'naming', layout:'mandala', c:{bg:'#203250',bg2:'#152238',ink:'#f4ecd8',accent:'#d9bd7c',accent2:'#9fb8de',muted:'#cdd6e6'}, dark:true}
+];
+const TPL = Object.fromEntries(TEMPLATES.map(t => [t.id, t]));
+
+/* ---------- Regional language strings (pending native-speaker review) ---------- */
+const LANG = {
+ en:{locale:'en-IN'},
+ te:{locale:'te-IN', eyebrow:'సాదర ఆహ్వానం', message:'మీ రాక మాకు ఎంతో ఆనందం'},
+ hi:{locale:'hi-IN', eyebrow:'सादर आमंत्रण', message:'आपकी उपस्थिति हमारे लिए सम्मान होगी'},
+ ta:{locale:'ta-IN', eyebrow:'அன்புடன் அழைக்கிறோம்', message:'தங்கள் வருகையை அன்புடன் எதிர்பார்க்கிறோம்'},
+ kn:{locale:'kn-IN', eyebrow:'ಸಾದರ ಆಹ್ವಾನ', message:'ನಿಮ್ಮ ಆಗಮನವನ್ನು ಪ್ರೀತಿಯಿಂದ ನಿರೀಕ್ಷಿಸುತ್ತೇವೆ'}
+};
+
+/* ---------- State ---------- */
+const S = {tpl:null, lang:'en', filter:'all', dirty:{}, photo:null, photoFrom:'', downloaded:false};
+const FIELDS = {eyebrow:'fEyebrow', title:'fTitle', message:'fMessage', date:'fDate', time:'fTime', venue:'fVenue', host:'fHost'};
+
+function defaultsFor(occId, lang){
+ const d = Object.assign({}, OCC[occId].d);
+ const L = LANG[lang];
+ if (L.eyebrow) d.eyebrow = L.eyebrow;
+ if (L.message) d.message = L.message;
+ return d;
+}
+function sampleData(t){
+ const d = OCC[t.occasion].d;
+ return {eyebrow:d.eyebrow, title:d.title, message:d.message, when:formatWhen(d.date, d.time, 'en'), venue:d.venue, host:d.host, photo:null, lang:'en'};
+}
+function formatWhen(date, time, lang){
+ const loc = LANG[lang].locale, parts = [];
+ if (date){
+  const dt = new Date(date + 'T' + (time || '12:00'));
+  if (!isNaN(dt)) {
+   try { parts.push(new Intl.DateTimeFormat(loc,{weekday:'long', day:'numeric', month:'long', year:'numeric'}).format(dt)); }
+   catch(e){ parts.push(dt.toDateString()); }
+   if (time) { try { parts.push(new Intl.DateTimeFormat(loc,{hour:'numeric', minute:'2-digit'}).format(dt)); } catch(e){ parts.push(time); } }
+  }
+ } else if (time) parts.push(time);
+ return parts.join('  ·  ');
+}
+function currentData(){
+ const v = k => $(FIELDS[k]).value.trim();
+ return {eyebrow:v('eyebrow'), title:v('title'), message:v('message'), when:formatWhen(v('date'), v('time'), S.lang), venue:v('venue'), host:v('host'), photo:S.photo, lang:S.lang};
+}
+
+/* =====================================================================
+   INVITATION RENDERER — shared by thumbnails, live preview and exports
+   ===================================================================== */
+const nonLatin = s => /[^\u0000-ɏ -⁯₹]/.test(s);
+function setFont(x, o, size, text){
+ const italic = o.italic && !nonLatin(text) ? 'italic ' : '';
+ x.font = `${italic}${o.weight||500} ${size}px ${o.family}`;
+ if ('letterSpacing' in x) x.letterSpacing = (o.track && !nonLatin(text)) ? Math.round(size * o.track) + 'px' : '0px';
+}
+function wrapLines(x, text, maxW){
+ const words = text.split(/\s+/).filter(Boolean), lines = [];
+ let line = '';
+ for (const w of words){
+  const next = line ? line + ' ' + w : w;
+  if (line && x.measureText(next).width > maxW){ lines.push(line); line = w; } else line = next;
+ }
+ if (line) lines.push(line);
+ return lines;
+}
+function fitText(x, text, o, maxW){
+ if (o.upper && !nonLatin(text)) text = text.toUpperCase();
+ for (let size = o.size; size >= o.min; size -= 2){
+  setFont(x, o, size, text);
+  const lines = wrapLines(x, text, maxW);
+  if (lines.length <= o.lines && lines.every(l => x.measureText(l).width <= maxW)) return {lines, size, o, text};
+ }
+ setFont(x, o, o.min, text);
+ let lines = wrapLines(x, text, maxW);
+ if (lines.length > o.lines){ lines = lines.slice(0, o.lines); lines[o.lines-1] += '…'; }
+ return {lines, size:o.min, o, text};
+}
+const TYPE = {
+ eyebrow:{family:SANS, weight:650, size:34, min:22, lines:2, lh:1.35, track:.18, upper:true},
+ title:{family:SERIF, weight:600, size:132, min:56, lines:3, lh:1.06},
+ message:{family:SERIF, weight:500, italic:true, size:52, min:32, lines:3, lh:1.22},
+ when:{family:SANS, weight:650, size:35, min:24, lines:2, lh:1.4},
+ venue:{family:SERIF, weight:600, size:48, min:30, lines:2, lh:1.2},
+ host:{family:SANS, weight:500, size:30, min:22, lines:2, lh:1.4}
+};
+function drawDivider(x, cx, y, c, align){
+ x.save(); x.strokeStyle = c.accent; x.fillStyle = c.accent; x.lineWidth = 2;
+ const L = align === 'left' ? 0 : 1;
+ if (L){ x.beginPath(); x.moveTo(cx-120, y); x.lineTo(cx-24, y); x.moveTo(cx+24, y); x.lineTo(cx+120, y); x.stroke(); }
+ else { x.beginPath(); x.moveTo(cx+30, y); x.lineTo(cx+150, y); x.stroke(); cx += 10; }
+ x.beginPath(); x.moveTo(cx, y-11); x.lineTo(cx+11, y); x.lineTo(cx, y+11); x.lineTo(cx-11, y); x.closePath(); x.fill();
+ if (L){ x.beginPath(); x.arc(cx-130, y, 3.5, 0, 7); x.arc(cx+130, y, 3.5, 0, 7); x.fill(); }
+ x.restore();
+}
+function drawPhoto(x, img, cx, cy, r, c){
+ x.save(); x.beginPath(); x.arc(cx, cy, r, 0, Math.PI*2); x.closePath(); x.clip();
+ const iw = img.width, ih = img.height, k = Math.max(2*r/iw, 2*r/ih), w = iw*k, h = ih*k;
+ x.drawImage(img, cx - w/2, cy - r - (h - 2*r) * 0.38, w, h); // slight upward bias keeps faces in frame
+ x.restore();
+ x.save(); x.strokeStyle = c.accent; x.lineWidth = 4; x.beginPath(); x.arc(cx, cy, r + 12, 0, Math.PI*2); x.stroke();
+ x.lineWidth = 1.5; x.globalAlpha = .6; x.beginPath(); x.arc(cx, cy, r + 22, 0, Math.PI*2); x.stroke(); x.restore();
+}
+/* Lays out and draws all text blocks, vertically centred inside an area. */
+function drawContent(x, T, D, A){
+ const c = T.c, align = A.align || 'center', ax = align === 'left' ? A.x0 : A.cx;
+ let k = 1, blocks, total;
+ const build = k => {
+  const b = [], scaled = o => Object.assign({}, o, {size:Math.round(o.size*k), min:Math.round(o.min*Math.min(1,k+.1))});
+  const txt = (key, gap, color) => { if (!D[key]) return; const f = fitText(x, D[key], scaled(TYPE[key]), A.w); b.push({kind:'text', f, h:f.lines.length*f.size*f.o.lh, gap, color}); };
+  txt('eyebrow', 40*k, c.accent);
+  if (D.photo) b.push({kind:'photo', h:(A.photo||300)*k, r:(A.photo||300)*k/2, gap:52*k});
+  txt('title', 28*k, c.ink);
+  b.push({kind:'divider', h:24, gap:36*k});
+  txt('message', 48*k, c.ink);
+  txt('when', 16*k, c.ink);
+  txt('venue', 52*k, c.ink);
+  txt('host', 0, c.muted);
+  return b;
+ };
+ for (let i = 0; i < 6; i++){
+  blocks = build(k);
+  total = blocks.reduce((s, b, j) => s + b.h + (j < blocks.length-1 ? b.gap : 0), 0);
+  if (total <= A.bottom - A.top) break;
+  k *= .9;
+ }
+ let y = A.top + Math.max(0, (A.bottom - A.top - total) / 2);
+ x.textBaseline = 'middle'; x.textAlign = align;
+ for (const b of blocks){
+  if (b.kind === 'photo') drawPhoto(x, D.photo, align === 'left' ? ax + b.r : ax, y + b.r, b.r, c);
+  else if (b.kind === 'divider') drawDivider(x, ax, y + b.h/2, c, align);
+  else {
+   x.fillStyle = b.color; setFont(x, b.f.o, b.f.size, b.f.text);
+   const lh = b.f.size * b.f.o.lh;
+   b.f.lines.forEach((l, i) => x.fillText(l, ax, y + lh*i + lh/2));
+  }
+  y += b.h + b.gap;
+ }
+ if ('letterSpacing' in x) x.letterSpacing = '0px';
+}
+function bgFill(x, T){
+ const c = T.c, g = x.createLinearGradient(0, 0, 0, BH);
+ g.addColorStop(0, c.bg); g.addColorStop(1, c.bg2 || c.bg);
+ x.fillStyle = g; x.fillRect(0, 0, BW, BH);
+ const r = x.createRadialGradient(BW/2, BH*.28, 40, BW/2, BH*.28, BH*.8);
+ r.addColorStop(0, T.dark ? 'rgba(255,240,210,.10)' : 'rgba(255,255,255,.45)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+ x.fillStyle = r; x.fillRect(0, 0, BW, BH);
+}
+function rng(seed){ let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+function diamond(x, cx, cy, s){ x.beginPath(); x.moveTo(cx, cy-s); x.lineTo(cx+s, cy); x.lineTo(cx, cy+s); x.lineTo(cx-s, cy); x.closePath(); x.fill(); }
+
+const LAYOUTS = {
+ frame(x, T, D){
+  const c = T.c; bgFill(x, T);
+  x.strokeStyle = c.accent; x.lineWidth = 3; x.strokeRect(56, 56, BW-112, BH-112);
+  x.lineWidth = 1.4; x.strokeRect(78, 78, BW-156, BH-156);
+  const corner = (px, py, sx, sy) => {
+   x.save(); x.translate(px, py); x.scale(sx, sy); x.strokeStyle = c.accent; x.fillStyle = c.accent;
+   x.lineWidth = 2.2; x.beginPath(); x.moveTo(22, 150); x.quadraticCurveTo(22, 22, 150, 22); x.stroke();
+   x.lineWidth = 1.3; x.beginPath(); x.moveTo(44, 120); x.bezierCurveTo(44, 70, 70, 44, 120, 44); x.stroke();
+   x.beginPath(); x.arc(150, 22, 4, 0, 7); x.arc(22, 150, 4, 0, 7); x.fill(); diamond(x, 50, 50, 10);
+   x.restore();
+  };
+  corner(78, 78, 1, 1); corner(BW-78, 78, -1, 1); corner(78, BH-78, 1, -1); corner(BW-78, BH-78, -1, -1);
+  [[BW/2, 56], [BW/2, BH-56]].forEach(([cx, cy]) => { x.fillStyle = c.bg; x.fillRect(cx-46, cy-14, 92, 28); x.fillStyle = c.accent; diamond(x, cx, cy, 12); x.beginPath(); x.arc(cx-28, cy, 4, 0, 7); x.arc(cx+28, cy, 4, 0, 7); x.fill(); });
+  drawContent(x, T, D, {top:190, bottom:BH-190, cx:BW/2, w:780, photo:290});
+ },
+ arch(x, T, D){
+  const c = T.c; bgFill(x, T);
+  x.fillStyle = c.accent; x.globalAlpha = .28;
+  for (let i = 70; i < BW-60; i += 44){ x.beginPath(); x.arc(i, 44, 3, 0, 7); x.arc(i, BH-44, 3, 0, 7); x.fill(); }
+  for (let j = 88; j < BH-60; j += 44){ x.beginPath(); x.arc(44, j, 3, 0, 7); x.arc(BW-44, j, 3, 0, 7); x.fill(); }
+  x.globalAlpha = 1;
+  const arch = (l, r, top, bottom) => { const R = (r-l)/2; x.beginPath(); x.moveTo(l, bottom); x.lineTo(l, top+R); x.arc((l+r)/2, top+R, R, Math.PI, 0); x.lineTo(r, bottom); x.closePath(); };
+  x.save(); x.shadowColor = 'rgba(40,20,10,.18)'; x.shadowBlur = 40; x.shadowOffsetY = 14;
+  arch(140, BW-140, 150, BH-120); x.fillStyle = c.panel || c.bg; x.fill(); x.restore();
+  x.strokeStyle = c.accent; x.lineWidth = 3; arch(140, BW-140, 150, BH-120); x.stroke();
+  x.lineWidth = 1.4; x.globalAlpha = .75; arch(162, BW-162, 172, BH-142); x.stroke(); x.globalAlpha = 1;
+  x.fillStyle = c.accent; diamond(x, BW/2, 150, 14); x.beginPath(); x.arc(BW/2, 118, 6, 0, 7); x.fill();
+  x.fillRect(110, BH-120, BW-220, 4); x.fillRect(140, BH-106, BW-280, 2);
+  drawContent(x, T, D, {top:330, bottom:BH-190, cx:BW/2, w:640, photo:270});
+ },
+ botanical(x, T, D){
+  const c = T.c; bgFill(x, T);
+  x.strokeStyle = c.accent; x.globalAlpha = .55; x.lineWidth = 2; x.strokeRect(52, 52, BW-104, BH-104); x.globalAlpha = 1;
+  const sprig = (ox, oy, ang, len, flip) => {
+   x.save(); x.translate(ox, oy); x.rotate(ang);
+   x.strokeStyle = c.leaf; x.lineWidth = 3.2; x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(len*.25*flip, -len*.5, 0, -len); x.stroke();
+   for (let i = 1; i <= 8; i++){
+    const t = i/9, px = len*.25*flip*2*t*(1-t), py = -len*t, s = 1 - t*.55, side = i % 2 ? 1 : -1;
+    x.save(); x.translate(px, py); x.rotate(side * .95); x.fillStyle = c.leaf; x.globalAlpha = .55 + (i%3)*.15;
+    x.beginPath(); x.ellipse(side*26*s, 0, 30*s, 11*s, 0, 0, Math.PI*2); x.fill(); x.restore();
+   }
+   x.restore();
+  };
+  const bloom = (cx, cy, r) => { x.save(); x.fillStyle = c.accent; x.globalAlpha = .8; for (let i = 0; i < 5; i++){ const a = i*Math.PI*2/5; x.beginPath(); x.ellipse(cx+Math.cos(a)*r*.7, cy+Math.sin(a)*r*.7, r*.62, r*.42, a, 0, Math.PI*2); x.fill(); } x.globalAlpha = 1; x.fillStyle = c.bg; x.beginPath(); x.arc(cx, cy, r*.34, 0, 7); x.fill(); x.restore(); };
+  sprig(70, 330, .55, 300, 1); sprig(90, 300, 1.25, 240, -1); bloom(150, 170, 34); bloom(232, 110, 22);
+  sprig(BW-70, BH-330, .55+Math.PI, 300, 1); sprig(BW-90, BH-300, 1.25+Math.PI, 240, -1); bloom(BW-150, BH-170, 34); bloom(BW-232, BH-110, 22);
+  sprig(BW-90, 230, -.9, 150, 1); bloom(BW-130, 120, 16);
+  drawContent(x, T, D, {top:220, bottom:BH-220, cx:BW/2, w:760, photo:290});
+ },
+ mandala(x, T, D){
+  const c = T.c; bgFill(x, T);
+  const m = (cx, cy, R) => {
+   x.save(); x.translate(cx, cy); x.strokeStyle = c.accent; x.fillStyle = c.accent;
+   x.lineWidth = 2; [1, .82, .5].forEach(f => { x.beginPath(); x.arc(0, 0, R*f, 0, 7); x.stroke(); });
+   for (let i = 0; i < 32; i++){ const a = i*Math.PI/16; x.save(); x.rotate(a); x.globalAlpha = .85; x.beginPath(); x.ellipse(0, R*.66, R*.05, R*.15, 0, 0, Math.PI*2); x.stroke(); x.restore(); }
+   x.fillStyle = c.accent2 || c.accent; x.globalAlpha = .9;
+   for (let i = 0; i < 64; i++){ const a = i*Math.PI/32; x.beginPath(); x.arc(Math.cos(a)*R*.91, Math.sin(a)*R*.91, 4, 0, 7); x.fill(); }
+   x.globalAlpha = .28;
+   for (let i = 0; i < 16; i++){ const a = i*Math.PI/8; x.save(); x.rotate(a); x.beginPath(); x.ellipse(0, R*.33, R*.06, R*.15, 0, 0, Math.PI*2); x.fill(); x.restore(); }
+   x.globalAlpha = 1; x.fillStyle = c.accent; x.beginPath(); x.arc(0, 0, R*.12, 0, 7); x.fill();
+   x.restore();
+  };
+  m(BW/2, -10, 300); m(BW/2, BH+10, 300);
+  x.strokeStyle = c.accent; x.globalAlpha = .5; x.lineWidth = 1.5;
+  x.beginPath(); x.moveTo(64, 120); x.lineTo(64, BH-120); x.moveTo(BW-64, 120); x.lineTo(BW-64, BH-120); x.stroke(); x.globalAlpha = 1;
+  x.fillStyle = c.accent2 || c.accent; for (const yy of [120, BH-120]){ diamond(x, 64, yy, 8); diamond(x, BW-64, yy, 8); }
+  // Toran (hanging leaves) along the top edge, used by every mandala design
+  x.fillStyle = c.accent; for (let i = 0; i < 9; i++){ const lx = 120 + i*105; if (Math.abs(lx-BW/2) < 260) continue; x.save(); x.translate(lx, 40); x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(18, 40, 0, 78); x.quadraticCurveTo(-18, 40, 0, 0); x.fill(); x.restore(); }
+  drawContent(x, T, D, {top:340, bottom:BH-340, cx:BW/2, w:800, photo:250});
+ },
+ modern(x, T, D){
+  const c = T.c; bgFill(x, T);
+  x.fillStyle = c.accent; x.fillRect(0, 0, 26, BH);
+  x.save(); x.strokeStyle = c.accent; x.lineWidth = 2.5; x.globalAlpha = .55; x.beginPath(); x.arc(BW-120, 170, 230, 0, 7); x.stroke();
+  x.globalAlpha = .14; x.fillStyle = c.accent; x.beginPath(); x.arc(BW-30, 80, 170, 0, 7); x.fill();
+  x.globalAlpha = .08; x.beginPath(); x.arc(BW-80, BH-60, 260, 0, 7); x.fill(); x.restore();
+  x.fillStyle = c.accent; x.fillRect(130, BH-150, 160, 5);
+  drawContent(x, T, D, {top:300, bottom:BH-210, x0:130, w:780, align:'left', photo:240});
+ },
+ confetti(x, T, D){
+  const c = T.c; bgFill(x, T); const R = rng(T.id.length * 7919 + 17);
+  for (let i = 0; i < 150; i++){
+   const px = R()*BW, py = R()*BH;
+   if (px > 120 && px < BW-120 && py > 170 && py < BH-170) continue;
+   x.save(); x.translate(px, py); x.rotate(R()*Math.PI); x.fillStyle = c.confetti[i % c.confetti.length]; x.globalAlpha = .85;
+   if (R() > .5){ x.beginPath(); x.arc(0, 0, 6 + R()*9, 0, 7); x.fill(); } else x.fillRect(-7, -17, 14, 34);
+   x.restore();
+  }
+  x.save(); x.shadowColor = 'rgba(30,40,70,.14)'; x.shadowBlur = 40; x.shadowOffsetY = 12; x.fillStyle = c.panel;
+  x.beginPath(); if (x.roundRect) x.roundRect(130, 180, BW-260, BH-360, 36); else x.rect(130, 180, BW-260, BH-360); x.fill(); x.restore();
+  x.strokeStyle = c.accent; x.lineWidth = 2; x.globalAlpha = .5; x.beginPath(); if (x.roundRect) x.roundRect(150, 200, BW-300, BH-400, 26); else x.rect(150, 200, BW-300, BH-400); x.stroke(); x.globalAlpha = 1;
+  drawContent(x, T, D, {top:270, bottom:BH-270, cx:BW/2, w:680, photo:260});
+ }
+};
+function render(canvas, T, D){
+ const x = canvas.getContext('2d'), s = canvas.width / BW;
+ x.setTransform(s, 0, 0, s, 0, 0); x.clearRect(0, 0, BW, BH);
+ x.imageSmoothingQuality = 'high';
+ LAYOUTS[T.layout](x, T, D);
+ x.setTransform(1, 0, 0, 1, 0, 0);
+}
+
+/* =====================================================================
+   Gallery & chips
+   ===================================================================== */
+function chipHTML(id, label, pressed){ return `<button type="button" class="chip" data-occ="${id}" aria-pressed="${pressed}">${label}</button>`; }
+function cardHTML(t){ return `<button type="button" class="tcard" data-tpl="${t.id}"${S.tpl && S.tpl.id === t.id ? ' aria-current="true"' : ''}><canvas width="360" height="480" data-thumb="${t.id}" aria-hidden="true"></canvas><span class="tname">${t.name}</span><span class="tocc">${OCC[t.occasion].label}</span></button>`; }
+function paintThumbs(root){ root.querySelectorAll('canvas[data-thumb]').forEach(cv => { const t = TPL[cv.dataset.thumb]; render(cv, t, sampleData(t)); }); }
+function renderHome(){
+ $('homeChips').innerHTML = OCCASIONS.map(o => chipHTML(o.id, o.label, false)).join('');
+ const featured = ['royal-maroon','ivory-arch','confetti-joy','mango-leaf','festival-lights','corporate-slate'];
+ $('homeTemplates').innerHTML = featured.map(id => cardHTML(TPL[id])).join('');
+ paintThumbs($('homeTemplates'));
+}
+function renderGallery(){
+ $('filterChips').innerHTML = chipHTML('all', 'All', S.filter === 'all') + OCCASIONS.map(o => chipHTML(o.id, o.label, S.filter === o.id)).join('');
+ const list = TEMPLATES.filter(t => S.filter === 'all' || t.occasion === S.filter);
+ $('tplCount').textContent = list.length + (list.length === 1 ? ' design' : ' designs');
+ $('gallery').innerHTML = list.map(cardHTML).join('');
+ paintThumbs($('gallery'));
+ $('photoReady').hidden = !(S.photo && S.photoFrom === 'studio' && !S.tpl);
+}
+document.addEventListener('click', e => {
+ const chip = e.target.closest('.chip[data-occ]');
+ if (chip){ S.filter = chip.dataset.occ; if (chip.closest('#homeChips')) go('invitations'); else renderGallery(); return; }
+ const card = e.target.closest('.tcard[data-tpl]');
+ if (card) chooseTemplate(card.dataset.tpl);
+});
+
+/* =====================================================================
+   Personalise
+   ===================================================================== */
+function chooseTemplate(id){
+ const t = TPL[id], prevOcc = S.tpl && S.tpl.occasion;
+ S.tpl = t;
+ if (prevOcc !== t.occasion){
+  const d = defaultsFor(t.occasion, S.lang);
+  for (const k in FIELDS) if (!S.dirty[k]) $(FIELDS[k]).value = d[k];
+ }
+ $('editSub').textContent = `${t.name} · ${OCC[t.occasion].label}`;
+ go('edit');
+}
+const COUNTED = {eyebrow:'cEyebrow', title:'cTitle', message:'cMessage', venue:'cVenue', host:'cHost'};
+function updateCounts(){ for (const k in COUNTED){ const el = $(FIELDS[k]); $(COUNTED[k]).textContent = `${el.value.length}/${el.maxLength}`; } }
+let drawQueued = false;
+function drawCard(){
+ if (!S.tpl || drawQueued) return; drawQueued = true;
+ updateCounts(); requestAnimationFrame(() => { drawQueued = false; render($('card'), S.tpl, currentData()); });
+}
+for (const k in FIELDS) $(FIELDS[k]).addEventListener('input', () => { S.dirty[k] = true; updateCounts(); drawCard(); });
+$('fLang').addEventListener('change', e => {
+ S.lang = e.target.value;
+ if (S.tpl){ const d = defaultsFor(S.tpl.occasion, S.lang); ['eyebrow','message'].forEach(k => { if (!S.dirty[k]) $(FIELDS[k]).value = d[k]; }); }
+ drawCard();
+});
+$('invForm').addEventListener('submit', e => { e.preventDefault(); go('preview'); });
+
+/* Shared image loading: decodes locally, never uploads, caps resolution. */
+function loadImage(file, maxSide){
+ return new Promise((resolve, reject) => {
+  if (!file) return reject(new Error('No file selected.'));
+  if (!/^image\//.test(file.type) && !/\.(jpe?g|png|webp|heic|heif|gif|avif)$/i.test(file.name)) return reject(new Error('Please choose an image file (JPEG, PNG or WebP).'));
+  if (file.size > 40 * 1024 * 1024) return reject(new Error('This image is larger than 40 MB. Please choose a smaller file.'));
+  const url = URL.createObjectURL(file), im = new Image();
+  im.onload = () => {
+   URL.revokeObjectURL(url);
+   const k = Math.min(1, maxSide / Math.max(im.naturalWidth, im.naturalHeight));
+   const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+   const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, c.width, c.height);
+   resolve(c);
+  };
+  im.onerror = () => { URL.revokeObjectURL(url); reject(new Error('This image could not be opened in your browser. Please try a JPEG or PNG.')); };
+  im.src = url;
+ });
+}
+function setInvPhoto(canvas, from){
+ S.photo = canvas; S.photoFrom = from;
+ const chip = $('invPhotoChip');
+ if (canvas){
+  const t = $('invThumb').getContext('2d'), k = Math.max(80/canvas.width, 80/canvas.height);
+  t.clearRect(0, 0, 80, 80); t.drawImage(canvas, (80 - canvas.width*k)/2, (80 - canvas.height*k)/2, canvas.width*k, canvas.height*k);
+  $('invPhotoLabel').textContent = from === 'studio' ? 'Enhanced photo from Photo Studio' : 'Photo added';
+ }
+ chip.hidden = !canvas; $('invFileBtn').hidden = !!canvas;
+ drawCard();
+}
+$('fPhoto').addEventListener('change', async e => {
+ const st = $('editStatus'); st.className = 'status'; st.textContent = '';
+ try { setInvPhoto(await loadImage(e.target.files[0], 1600), 'upload'); }
+ catch(err){ st.className = 'status err'; st.textContent = err.message; }
+ e.target.value = '';
+});
+$('removePhoto').addEventListener('click', () => { setInvPhoto(null, ''); $('editStatus').textContent = 'Photo removed.'; });
+
+/* =====================================================================
+   Preview, download & share
+   ===================================================================== */
+function drawFinal(){ if (S.tpl) render($('finalCard'), S.tpl, currentData()); }
+function fileBase(){ return 'VK-Studio-' + (S.tpl ? S.tpl.id : 'invitation'); }
+function saveBlob(blob, name){
+ const u = URL.createObjectURL(blob), a = document.createElement('a');
+ a.href = u; a.download = name; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+ setTimeout(() => URL.revokeObjectURL(u), 4000);
+}
+const toBlob = (c, type, q) => new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('Export failed.')), type, q));
+function markDownloaded(){ $('stepDl').className = 'active'; }
+$('dlPng').addEventListener('click', async () => {
+ try { saveBlob(await toBlob($('finalCard'), 'image/png'), fileBase() + '.png'); $('shareStatus').textContent = 'PNG saved to your downloads.'; markDownloaded(); }
+ catch(e){ $('shareStatus').textContent = e.message; }
+});
+/* Minimal PDF writer: one full-bleed page containing the invitation as a JPEG. */
+async function canvasToPdf(canvas, wPt, hPt){
+ const jpg = new Uint8Array(await (await toBlob(canvas, 'image/jpeg', .95)).arrayBuffer());
+ const enc = new TextEncoder(), parts = [], off = []; let len = 0;
+ const push = d => { const b = typeof d === 'string' ? enc.encode(d) : d; parts.push(b); len += b.length; };
+ const obj = (n, f) => { off[n] = len; push(n + ' 0 obj\n'); f(); push('\nendobj\n'); };
+ push('%PDF-1.4\n%âãÏÓ\n');
+ obj(1, () => push('<< /Type /Catalog /Pages 2 0 R >>'));
+ obj(2, () => push('<< /Type /Pages /Kids [3 0 R] /Count 1 >>'));
+ obj(3, () => push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${wPt} ${hPt}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`));
+ obj(4, () => { push(`<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`); push(jpg); push('\nendstream'); });
+ const content = `q ${wPt} 0 0 ${hPt} 0 0 cm /Im0 Do Q`;
+ obj(5, () => push(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`));
+ obj(6, () => push('<< /Title (VK Studio Invitation) /Producer (VK Studio prototype) >>'));
+ const xref = len;
+ push('xref\n0 7\n0000000000 65535 f \n' + [1,2,3,4,5,6].map(n => String(off[n]).padStart(10, '0') + ' 00000 n \n').join('') + `trailer\n<< /Size 7 /Root 1 0 R /Info 6 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+ return new Blob(parts, {type:'application/pdf'});
+}
+$('dlPdf').addEventListener('click', async () => {
+ try { saveBlob(await canvasToPdf($('finalCard'), 360, 480), fileBase() + '.pdf'); $('shareStatus').textContent = 'PDF saved (5 × 6.67 in, full bleed).'; markDownloaded(); }
+ catch(e){ $('shareStatus').textContent = 'PDF export failed: ' + e.message; }
+});
+$('shareBtn').addEventListener('click', async () => {
+ const st = $('shareStatus');
+ try {
+  const file = new File([await toBlob($('finalCard'), 'image/png')], fileBase() + '.png', {type:'image/png'});
+  if (navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:'Invitation'}); st.textContent = 'Shared.'; markDownloaded(); }
+  else st.textContent = 'Direct sharing is not available in this browser. Download the PNG and share it from your gallery or WhatsApp.';
+ } catch(e){ st.textContent = e.name === 'AbortError' ? 'Sharing cancelled.' : 'Sharing is not available here. Please download instead.'; }
+});
+
+/* =====================================================================
+   PHOTO STUDIO — local, pixel-level colour finishes (no geometry changes)
+   ===================================================================== */
+const STYLES = [
+ {id:'natural', name:'Natural', desc:'Balanced light, true colour', p:{exp:1.04, con:.16, sat:1.04, warm:2}},
+ {id:'warm', name:'Warm portrait', desc:'Soft golden skin tones', p:{exp:1.05, con:.18, sat:1.03, warm:9, lift:5, hi:[6,2,-4]}},
+ {id:'studio', name:'Soft studio', desc:'Clean, gently lifted light', p:{exp:1.09, con:.08, sat:.96, lift:12, warm:2, vig:.12}},
+ {id:'cinematic', name:'Cinematic', desc:'Teal shadows, warm highlights', p:{exp:1.0, con:.42, sat:.86, lift:8, sh:[-8,4,12], hi:[10,4,-8], vig:.32}},
+ {id:'vivid', name:'Bright family', desc:'Cheerful, vivid colour', p:{exp:1.06, con:.2, sat:1.16, warm:4}},
+ {id:'heritage', name:'Heritage', desc:'Traditional warm sepia', p:{con:.26, mono:.88, lift:10, sh:[10,3,-8], hi:[16,8,-6], vig:.3}},
+ {id:'mono', name:'Timeless B&W', desc:'Classic black and white', p:{con:.34, mono:1, lift:4, vig:.18}}
+];
+const PLANNED = ['Natural skin retouching','Background replacement','Professional profile photo','Studio portrait relighting','Wedding portrait enhancement','Creative portrait transformations'];
+const P = {full:null, prev:null, prevData:null, thumbData:null, style:'natural', k:.7};
+function lutFor(p){
+ const lut = new Uint8ClampedArray(256), e = p.exp || 1, lift = (p.lift || 0) / 255, con = p.con || 0;
+ for (let i = 0; i < 256; i++){
+  let t = i / 255;
+  t = t * e / (1 + (e - 1) * t);          // exposure with soft highlight roll-off
+  t = lift + t * (1 - lift);               // lifted blacks
+  const s = t * t * (3 - 2 * t); t += con * (s - t); // S-curve contrast, no clipping
+  lut[i] = Math.round(t * 255);
+ }
+ return lut;
+}
+function applyStyle(src, w, h, p, k){
+ const out = new ImageData(w, h), d = src.data, o = out.data, lut = lutFor(p);
+ const sat = p.sat == null ? 1 : p.sat, mono = p.mono || 0, warm = p.warm || 0, sh = p.sh || [0,0,0], hi = p.hi || [0,0,0], vig = p.vig || 0;
+ const cx = w / 2, cy = h / 2;
+ for (let y = 0; y < h; y++){
+  const dy = (y - cy) / cy, dy2 = dy * dy;
+  for (let x = 0, i = y * w * 4; x < w; x++, i += 4){
+   const r0 = d[i], g0 = d[i+1], b0 = d[i+2];
+   let r = lut[r0], g = lut[g0], b = lut[b0];
+   const L = .2126*r + .7152*g + .0722*b;
+   if (mono){ r += (L - r) * mono; g += (L - g) * mono; b += (L - b) * mono; }
+   if (sat !== 1){ r = L + (r - L) * sat; g = L + (g - L) * sat; b = L + (b - L) * sat; }
+   const wt = L / 255, iw = 1 - wt;
+   r += sh[0]*iw + hi[0]*wt + warm; g += sh[1]*iw + hi[1]*wt; b += sh[2]*iw + hi[2]*wt - warm;
+   if (vig){ const dx = (x - cx) / cx, q = dx*dx + dy2; if (q > .3){ const f = 1 - vig * Math.min(1, (q - .3) / 1.4); r *= f; g *= f; b *= f; } }
+   o[i] = r0 + (r - r0) * k; o[i+1] = g0 + (g - g0) * k; o[i+2] = b0 + (b - b0) * k; o[i+3] = d[i+3];
+  }
+ }
+ return out;
+}
+function scaledCanvas(src, maxSide){
+ const k = Math.min(1, maxSide / Math.max(src.width, src.height)), c = document.createElement('canvas');
+ c.width = Math.max(1, Math.round(src.width * k)); c.height = Math.max(1, Math.round(src.height * k));
+ const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, c.width, c.height); return c;
+}
+const styleById = id => STYLES.find(s => s.id === id);
+function setPhotoSteps(n){ document.querySelectorAll('#photoSteps li').forEach((li, i) => { li.className = i < n ? 'done' : i === n ? 'active' : ''; if (i === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); }); }
+function renderStyleButtons(){
+ $('styles').innerHTML = STYLES.map(s => `<button type="button" class="style" data-style="${s.id}" aria-pressed="${s.id === P.style}"><canvas width="160" height="120" aria-hidden="true"></canvas><b>${s.name}</b><small>${s.desc}</small></button>`).join('');
+ $('plannedList').innerHTML = PLANNED.map(n => `<li><span>${n}</span><span class="pill">Planned</span></li>`).join('');
+ paintStyleThumbs();
+}
+function paintStyleThumbs(){
+ document.querySelectorAll('#styles .style').forEach(btn => {
+  const cv = btn.querySelector('canvas'), x = cv.getContext('2d'), s = styleById(btn.dataset.style);
+  if (!P.thumbData){ // placeholder swatch before a photo is chosen
+   const g = x.createLinearGradient(0, 0, 160, 120); g.addColorStop(0, '#c9b49a'); g.addColorStop(1, '#6f7f96');
+   x.fillStyle = g; x.fillRect(0, 0, 160, 120);
+   const id = applyStyle(x.getImageData(0, 0, 160, 120), 160, 120, s.p, 1); x.putImageData(id, 0, 0); return;
+  }
+  const t = P.thumbData; cv.width = t.width; cv.height = t.height;
+  cv.getContext('2d').putImageData(applyStyle(t, t.width, t.height, s.p, 1), 0, 0);
+ });
+}
+let procQueued = false;
+function processPreview(){
+ if (!P.prev || procQueued) return; procQueued = true;
+ requestAnimationFrame(() => {
+  procQueued = false;
+  const s = styleById(P.style), a = $('afterC');
+  a.getContext('2d').putImageData(applyStyle(P.prevData, P.prev.width, P.prev.height, s.p, P.k), 0, 0);
+  $('styleMeta').textContent = `${s.name} · ${Math.round(P.k*100)}%`;
+ });
+}
+async function loadStudioPhoto(file){
+ const st = $('photoStatus'); st.className = 'status'; st.textContent = 'Opening photo…';
+ try {
+  P.full = await loadImage(file, 3600);
+  P.prev = scaledCanvas(P.full, 1400);
+  P.prevData = P.prev.getContext('2d').getImageData(0, 0, P.prev.width, P.prev.height);
+  const th = scaledCanvas(P.full, 200); P.thumbData = th.getContext('2d').getImageData(0, 0, th.width, th.height);
+  const b = $('beforeC'), a = $('afterC');
+  [b, a].forEach(c => { c.width = P.prev.width; c.height = P.prev.height; });
+  b.getContext('2d').drawImage(P.prev, 0, 0);
+  $('stage').style.setProperty('--ratio', (P.prev.width / P.prev.height).toFixed(4));
+  $('stage').hidden = false; $('stageEmpty').hidden = true;
+  $('photoMeta').textContent = `${P.full.width} × ${P.full.height} px`;
+  $('dropTitle').textContent = 'Choose a different photo';
+  $('dlPhoto').disabled = false; $('usePhoto').disabled = false;
+  paintStyleThumbs(); processPreview(); setSplit(50); setPhotoSteps(2);
+  st.textContent = 'Photo ready. Choose a style and compare before and after.';
+ } catch(err){ st.className = 'status err'; st.textContent = err.message; }
+}
+$('photoFile').addEventListener('change', e => { loadStudioPhoto(e.target.files[0]); e.target.value = ''; });
+const drop = $('drop');
+['dragenter','dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => { const f = e.dataTransfer && e.dataTransfer.files[0]; if (f) loadStudioPhoto(f); });
+$('styles').addEventListener('click', e => {
+ const b = e.target.closest('.style'); if (!b) return;
+ P.style = b.dataset.style;
+ document.querySelectorAll('#styles .style').forEach(x => x.setAttribute('aria-pressed', x === b));
+ processPreview(); if (P.prev) setPhotoSteps(2);
+});
+$('intensity').addEventListener('input', e => { P.k = e.target.value / 100; $('intOut').textContent = e.target.value + '%'; processPreview(); });
+function setSplit(v){ $('split').value = v; $('beforeC').style.clipPath = `inset(0 ${100 - v}% 0 0)`; $('divider').style.left = v + '%'; }
+$('split').addEventListener('input', e => setSplit(+e.target.value));
+$('seg').addEventListener('click', e => {
+ const b = e.target.closest('button'); if (!b) return;
+ const mode = b.dataset.mode; $('stage').dataset.mode = mode;
+ $('seg').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+ $('beforeC').style.visibility = mode === 'after' ? 'hidden' : 'visible';
+ $('beforeC').style.clipPath = mode === 'compare' ? `inset(0 ${100 - $('split').value}% 0 0)` : 'none';
+});
+function fullResult(){
+ const s = styleById(P.style), c = document.createElement('canvas'); c.width = P.full.width; c.height = P.full.height;
+ const x = c.getContext('2d'); x.drawImage(P.full, 0, 0);
+ x.putImageData(applyStyle(x.getImageData(0, 0, c.width, c.height), c.width, c.height, s.p, P.k), 0, 0);
+ return c;
+}
+$('dlPhoto').addEventListener('click', async () => {
+ if (!P.full) return; const st = $('photoStatus'); st.className = 'status'; st.textContent = 'Preparing full-resolution photo…';
+ await new Promise(r => setTimeout(r, 30));
+ try { saveBlob(await toBlob(fullResult(), 'image/jpeg', .93), `VK-Studio-photo-${P.style}.jpg`); st.textContent = 'Photo saved to your downloads.'; setPhotoSteps(4); }
+ catch(e){ st.className = 'status err'; st.textContent = 'Export failed: ' + e.message; }
+});
+$('usePhoto').addEventListener('click', () => {
+ if (!P.full) return;
+ const s = styleById(P.style), src = scaledCanvas(P.full, 1600), x = src.getContext('2d');
+ x.putImageData(applyStyle(x.getImageData(0, 0, src.width, src.height), src.width, src.height, s.p, P.k), 0, 0);
+ setInvPhoto(src, 'studio');
+ go(S.tpl ? 'edit' : 'invitations');
+});
+
+/* =====================================================================
+   Router (hash based, no reloads)
+   ===================================================================== */
+const VIEWS = ['home','invitations','edit','preview','photo'];
+const TITLES = {home:'VK Studio — Invitations & Photo Studio', invitations:'Choose a design — VK Studio', edit:'Personalise — VK Studio', preview:'Download — VK Studio', photo:'Photo Studio — VK Studio'};
+let firstShow = true;
+function show(id){
+ if (!VIEWS.includes(id)) id = 'home';
+ if ((id === 'edit' || id === 'preview') && !S.tpl){ history.replaceState(null, '', '#invitations'); id = 'invitations'; }
+ VIEWS.forEach(v => { $('v-' + v).hidden = v !== id; });
+ document.title = TITLES[id];
+ if (id === 'invitations') renderGallery();
+ if (id === 'edit') drawCard();
+ if (id === 'preview'){ drawFinal(); $('stepDl').className = ''; $('shareStatus').textContent = ''; }
+ window.scrollTo(0, 0);
+ if (!firstShow){ const h = $('v-' + id).querySelector('h1,h2'); if (h) h.focus({preventScroll:true}); }
+ firstShow = false;
+}
+function go(id){ if (location.hash.slice(1) === id) show(id); else location.hash = id; }
+window.addEventListener('hashchange', () => show(location.hash.slice(1) || 'home'));
+
+/* ---------- Boot ---------- */
+renderHome(); renderStyleButtons();
+show(location.hash.slice(1) || 'home');
+if (document.fonts){
+ const repaint = () => { paintThumbs(document); if (S.tpl){ drawCard(); if (!$('v-preview').hidden) drawFinal(); } };
+ document.fonts.ready.then(repaint);
+ document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', repaint);
+}
+</script>
+</body>
+</html>

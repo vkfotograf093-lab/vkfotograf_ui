@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f8fb">
+<meta name="robots" content="noindex,nofollow">
+<title>VK Studio Workspace — Concept</title>
+<!-- THEME BOOT (shared key with the public site) -->
+<script>(function(){var t=null;try{t=localStorage.getItem('vk-studio-theme')}catch(e){}if(t!=='light'&&t!=='dark'){try{t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){t='light'}}document.documentElement.setAttribute('data-theme',t)})();</script>
+<style>
+:root{color-scheme:light;--bg:#f4f6f9;--ink:#151a25;--muted:#576071;--surface:#fff;--soft:#eef1f6;--line:#dce1ea;--line-strong:#c4cbd8;--accent:#243e70;--accent-soft:#e6ecf7;--on:#fff;--gold:#9a6f3e;--ok:#2f6b4f;--warn:#8a5a12;--shadow:0 1px 2px #17294b0d,0 8px 24px #17294b0c;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1116;--ink:#f3f4f7;--muted:#aab3c3;--surface:#1a1e27;--soft:#232935;--line:#303847;--line-strong:#465064;--accent:#b2c9ff;--accent-soft:#25314a;--on:#13213d;--gold:#e2bc86;--ok:#8fd3b0;--warn:#f0c37a;--shadow:0 1px 2px #0004,0 8px 24px #0003}
+:root:not([data-theme]):has(#themeDark:checked){color-scheme:dark;--bg:#0f1116;--ink:#f3f4f7;--muted:#aab3c3;--surface:#1a1e27;--soft:#232935;--line:#303847;--line-strong:#465064;--accent:#b2c9ff;--accent-soft:#25314a;--on:#13213d;--gold:#e2bc86;--ok:#8fd3b0;--warn:#f0c37a;--shadow:0 1px 2px #0004,0 8px 24px #0003}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Top bar */
+.top{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:0 max(18px,env(safe-area-inset-left))}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:0}
+.brand-mark{flex:none;width:40px;height:40px;border-radius:10px;background:#fbf8f1;border:1px solid #e7e0d0;display:grid;place-items:center}
+.brand-mark img{width:35px;height:auto;display:block}
+.brand b{font-size:20px;font-weight:750;letter-spacing:-.04em;white-space:nowrap}
+.brand b span{font-weight:400}
+.ws-tag{font-size:12px;font-weight:650;color:var(--muted);border-left:1px solid var(--line);padding-left:10px;margin-left:2px;white-space:nowrap}
+.top-right{display:flex;align-items:center;gap:10px}
+.concept{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--warn);border:1px solid currentColor;border-radius:100px;padding:3px 9px;white-space:nowrap}
+.theme-switch{margin:0;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--soft);display:flex;gap:2px;min-width:0;flex:none}
+.theme-switch label{position:relative;display:grid;place-items:center;min-height:38px;min-width:52px;cursor:pointer;font-size:12.5px;font-weight:600;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border-radius:8px}
+.theme-switch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+.theme-switch span{padding:7px 10px;border-radius:8px;pointer-events:none;color:var(--muted)}
+.theme-switch input:checked+span{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px #0002}
+.theme-switch input:focus-visible+span{outline:3px solid var(--accent);outline-offset:1px}
+/* Shell */
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:calc(100vh - 64px)}
+.side{border-right:1px solid var(--line);background:var(--surface);padding:18px 12px;position:sticky;top:64px;height:calc(100vh - 64px);overflow:auto}
+.side nav{display:grid;gap:2px}
+.nav{display:flex;align-items:center;gap:10px;padding:10px 12px;min-height:42px;border-radius:9px;color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+.nav svg{width:18px;height:18px;flex:none}
+.nav:hover{background:var(--soft);color:var(--ink)}
+.nav[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+.side-sep{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:16px 12px 6px}
+.side-foot{margin-top:18px;padding:12px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line)}
+.side-foot a{display:inline-flex;min-height:40px;align-items:center}
+.main{padding:28px clamp(18px,3vw,40px) 60px;min-width:0;max-width:1240px}
+.banner{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-size:13.5px;color:var(--muted);margin-bottom:26px}
+.banner svg{flex:none;width:20px;height:20px;color:var(--warn);margin-top:1px}
+.banner strong{color:var(--ink)}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+h1{font-size:clamp(24px,3vw,30px);letter-spacing:-.035em;font-weight:720;line-height:1.15}
+[tabindex="-1"]:focus{outline:none}
+.sub{color:var(--muted);margin-top:4px}
+h2{font-size:17px;letter-spacing:-.02em;font-weight:700;margin:30px 0 12px}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.g2{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);min-width:0}
+a.card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.card h3{font-size:16px;letter-spacing:-.02em;font-weight:700}
+.card p{color:var(--muted);font-size:13.5px;margin-top:4px}
+.card-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.mono{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:750;font-size:14px;color:#fff;letter-spacing:-.02em}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:650;color:var(--muted);margin-top:auto;padding-top:14px}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--line-strong)}
+.status.existing{color:var(--ok)}.status.existing::before{background:var(--ok)}
+.status.next{color:var(--accent)}.status.next::before{background:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:12px;padding:3px 9px;border-radius:100px;background:var(--soft);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+/* Pipeline */
+.pipe{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 0;counter-reset:p}
+.pipe li{counter-increment:p;display:flex;align-items:center;font-size:13px;font-weight:600}
+.pipe li span{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:9px;background:var(--surface);border:1px solid var(--line);white-space:nowrap}
+.pipe li span::before{content:counter(p);display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:750}
+.pipe li:not(:last-child)::after{content:"";width:16px;height:2px;background:var(--line-strong);margin:0 2px}
+.list{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.list li{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.list li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:8px}
+.kv{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px 14px;font-size:13.5px;margin-top:12px}
+.kv dt{color:var(--muted)}.kv dd{margin:0}
+/* Matrix */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:760px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--surface);font-weight:600}
+thead th{font-size:11.5px;color:var(--muted);font-weight:650;vertical-align:bottom}
+tbody tr:last-child td{border-bottom:0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.dot.off{background:none;border:1.5px solid var(--line)}
+/* Flow diagram */
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;font-weight:600}
+.flow span{padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:var(--surface)}
+.flow i{font-style:normal;color:var(--muted)}
+.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.lane{border:1px dashed var(--line-strong);border-radius:12px;padding:14px;background:var(--surface)}
+.lane h4{font-size:13px;letter-spacing:.02em;margin-bottom:6px}
+.lane p{font-size:12.5px;color:var(--muted)}
+.empty{padding:26px;text-align:center;color:var(--muted);border:1.5px dashed var(--line-strong);border-radius:14px;font-size:14px}
+.back{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600;margin-bottom:6px}
+@media(max-width:860px){
+ .shell{grid-template-columns:1fr}
+ .side{position:sticky;top:64px;z-index:4;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:6px 10px;overflow-x:auto;scrollbar-width:none}
+ .side::-webkit-scrollbar{display:none}
+ .side nav{display:flex;gap:4px}
+ .side-sep,.side-foot{display:none}
+ .nav{padding:8px 12px}
+ .main{padding-top:20px}
+ .concept{display:none}
+}
+@media(max-width:520px){.ws-tag{display:none}.kv{grid-template-columns:1fr}.kv dt{margin-top:6px}.g2,.g3{grid-template-columns:1fr}.theme-switch label{min-width:46px}.theme-switch span{padding:7px 8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="top-in">
+  <a class="brand" href="#overview" aria-label="VK Studio Workspace — overview">
+   <span class="brand-mark"><img src="__LOGO__" alt="" width="35" height="27"></span>
+   <b>VK <span>Studio</span></b><span class="ws-tag">Workspace</span>
+  </a>
+  <div class="top-right">
+   <span class="concept">Concept preview</span>
+   <fieldset class="theme-switch"><legend class="sr-only">Appearance</legend>
+    <label><input type="radio" name="appearance" value="light" id="themeLight" checked><span>Light</span></label>
+    <label><input type="radio" name="appearance" value="dark" id="themeDark"><span>Dark</span></label>
+   </fieldset>
+  </div>
+ </div>
+</header>
+<script>(function(){var root=document.documentElement,KEY='vk-studio-theme';function radios(){return document.querySelectorAll('input[name="appearance"]')}function sync(){var t=root.getAttribute('data-theme')==='dark'?'dark':'light',r=radios();for(var i=0;i<r.length;i++){r[i].checked=(r[i].value===t)}var m=document.querySelector('meta[name="theme-color"]');if(m){m.setAttribute('content',t==='dark'?'#1a1e27':'#ffffff')}}function set(t){root.setAttribute('data-theme',t);try{localStorage.setItem(KEY,t)}catch(e){}sync()}var r=radios();for(var i=0;i<r.length;i++){r[i].addEventListener('change',function(e){if(e.target.checked){set(e.target.value)}})}window.addEventListener('pageshow',sync);window.addEventListener('storage',function(e){if(e.key===KEY&&(e.newValue==='light'||e.newValue==='dark')){root.setAttribute('data-theme',e.newValue);sync()}});sync()})();</script>
+
+<div class="shell">
+ <aside class="side" aria-label="Workspace sections">
+  <nav id="nav"></nav>
+  <div class="side-foot">Concept only — nothing here is connected.<br><a href="VK_Studio_v7.html">← Public website</a></div>
+ </aside>
+ <main class="main" id="main">
+  <div class="banner" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17.5v.01"/></svg><div><strong>Concept demonstration, not a working workspace.</strong> There is no sign-in, no live data and no connected engine. In production this area will be served only after server-side authorisation — hiding a link is not security. Statuses below describe the roadmap, not running systems.</div></div>
+  <div id="page"></div>
+ </main>
+</div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- Shared engine modules ---------- */
+const MODULES = [
+ ['research','Research'],['script','Script'],['story','Storyboard'],['brand','Brand profiles'],['character','Character refs'],['template','Templates'],['asset','Assets'],
+ ['image','Image gen'],['i2v','Image-to-video'],['retouch','Photo retouch'],['voice','Voice'],['asr','Speech-to-text'],['audio','Audio'],['edit','Video edit'],
+ ['motion','Motion graphics'],['timeline','Timeline'],['render','Render'],['qa','Quality check'],['approve','Human approval'],['publish','Publishing'],['analytics','Analytics']
+];
+
+/* ---------- Production genres: configuration over shared modules ---------- */
+const GENRES = [
+ {id:'brainy', name:'Brainy Bites', kind:'Educational content', color:'#2f6aa3', initials:'BB', status:'existing', statusLabel:'Existing engine (Brainy Bites Studio 2.0) · audit in Phase 5', brand:'brainy',
+  summary:'Science facts, experiments and animated explainers for young learners.',
+  formats:['YouTube Shorts','Instagram Reels','Long-form YouTube','Thumbnails'],
+  pipeline:['Research','Script','Fact check','Voiceover','Footage & animation','Captions & graphics','Edit','Render','Review','Publish'],
+  modules:['research','script','brand','template','asset','image','voice','asr','audio','edit','motion','timeline','render','qa','approve','publish','analytics'],
+  rules:['Age-appropriate language and factual accuracy review before publishing','Child privacy: no identifying details; nothing uploaded externally without approval','Preserve existing Brainy Bites branding, workflows, project data and rendering']},
+ {id:'gyanz', name:'Gyan Z Talks', kind:'Animated storytelling · original IP', color:'#7a4fa0', initials:'GZ', status:'planned', statusLabel:'Planned · Phase 6', brand:'gyanz',
+  summary:'Cinematic animated shorts: folklore, emotion, humour, family and adventure.',
+  formats:['Animated shorts','Reels','YouTube'],
+  pipeline:['Story idea','Screenplay','Scene breakdown','Character references','Storyboard','Keyframes','Image-to-video','Dialogue','Sound design','Scene assembly','Final render'],
+  modules:['research','script','story','brand','character','asset','image','i2v','voice','audio','edit','motion','timeline','render','qa','approve','publish'],
+  rules:['Identity stays consistent with approved character references and the signature spiral logo','Costumes, environments, expressions and story roles may evolve','Stories need not end with an explicit moral']},
+ {id:'reels', name:'Instagram Reel Editing', kind:'Short-form production', color:'#c0563a', initials:'IR', status:'next', statusLabel:'Planned · Phase 5', brand:null,
+  summary:'Raw footage to finished 9:16 reels for our brands and clients.',
+  formats:['9:16 Reels','Shorts','Covers'],
+  pipeline:['Import footage','Silence detection','Rough cut','Highlights & hook','Animated captions','B-roll & music','Colour & branding','9:16 reframe','Export & cover'],
+  modules:['brand','template','asset','asr','audio','edit','motion','timeline','render','qa','approve','publish','analytics'],
+  rules:['Every export checked against the selected brand profile','Music and sound effects must be licensed for the target platform']},
+ {id:'personal', name:'Personal Brand Studio', kind:'Client content · coaches & founders', color:'#2f7a62', initials:'PB', status:'next', statusLabel:'Planned · Phase 5', brand:'client_a',
+  summary:'Research, scripts and talking-head edits for personal brands.',
+  formats:['Short-form','Long-form YouTube','Thumbnails','Content calendar'],
+  pipeline:['Research','Topic plan','Hooks','Script assist','Talking-head edit','Captions','B-roll & motion','Thumbnail','Calendar & publish'],
+  modules:['research','script','brand','template','asset','image','asr','audio','edit','motion','timeline','render','qa','approve','publish','analytics'],
+  rules:['Each client has an independent brand profile and isolated assets','Client approval before anything is published']},
+ {id:'explainer', name:'Animated Explainers', kind:'Education & business', color:'#3b6fd1', initials:'AE', status:'planned', statusLabel:'Planned · Phase 7', brand:null,
+  summary:'Whiteboard, motion-graphic and data-driven explainers.',
+  formats:['Explainers','Product demos','Data stories'],
+  pipeline:['Brief','Script','Visual plan','Storyboard','Motion graphics','Voiceover','Assembly','Review','Render'],
+  modules:['research','script','story','brand','template','asset','image','voice','audio','motion','timeline','render','qa','approve'],
+  rules:['Data visualisations must cite their sources']},
+ {id:'commercial', name:'Commercial Content', kind:'Products, food & campaigns', color:'#a3742b', initials:'CC', status:'planned', statusLabel:'Planned · Phase 7', brand:null,
+  summary:'Product photography, ads and festival campaigns for businesses.',
+  formats:['Product photos','Ads','Social promos','Campaigns'],
+  pipeline:['Brief','Concept','Shoot or generate','Retouch','Edit','Brand check','Formats','Delivery'],
+  modules:['research','script','brand','template','asset','image','i2v','retouch','audio','edit','motion','timeline','render','qa','approve','publish'],
+  rules:['Generated visuals are labelled internally and reviewed before client delivery']},
+ {id:'cinematic', name:'Cinematic Video', kind:'Weddings, travel & events', color:'#4a5568', initials:'CV', status:'planned', statusLabel:'Planned · Phase 7', brand:'vkf',
+  summary:'Highlight films, travel stories and family memories.',
+  formats:['Highlight films','Documentary','Event films'],
+  pipeline:['Ingest','Select','Story structure','Assemble','Grade','Music & sound','Titles','Render','Delivery'],
+  modules:['story','brand','asset','retouch','asr','audio','edit','motion','timeline','render','qa','approve'],
+  rules:['Customer footage stays private and is never used for training without consent']}
+];
+
+/* ---------- Brand profiles (isolated per brand / client) ---------- */
+const BRANDS = [
+ {id:'vkf', name:'VKFOTOGRAF', role:'Parent brand', color:'#9a6f3e', initials:'VK', audience:'Families, couples, businesses', voice:'Warm, premium, professional', assets:'Logo (in use on this site)', note:'Owns the public Invitation Studio and Photo Studio.'},
+ {id:'brainy', name:'Brainy Bites', role:'Own brand · education', color:'#2f6aa3', initials:'BB', audience:'Children and parents', voice:'Curious, friendly, accurate', assets:'To be imported from the existing Brainy Bites project (Phase 5)', note:'Child privacy rules apply to every asset.'},
+ {id:'gyanz', name:'Gyan Z Talks', role:'Own brand · original IP', color:'#7a4fa0', initials:'GZ', audience:'Families and general audiences', voice:'Thoughtful, emotional, humorous', assets:'Approved character references and spiral logo — to be linked, never recreated', note:'Character identity is locked; looks and roles can change per story.'},
+ {id:'client_a', name:'Personal-brand client', role:'Client · personal brand', color:'#2f7a62', initials:'IN', audience:'Leaders, founders and professionals', voice:'Defined with the client', assets:'Client-supplied; stored in an isolated project space', note:'Visible only to people assigned to this client.'}
+];
+
+/* ---------- Pages ---------- */
+const ICONS = {
+ overview:'<path d="M4 13h6V4H4zM14 20h6v-9h-6zM14 4v4h6V4zM4 20h6v-3H4z"/>',
+ productions:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/>',
+ brands:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+ engine:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
+ infra:'<rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/>'
+};
+const PAGES = [['overview','Overview'],['productions','Productions'],['brands','Brand profiles'],['engine','Shared engine'],['infra','Infrastructure']];
+function navHTML(active){
+ return PAGES.map(([id, label], i) => (i === 1 ? '' : '') + `<a class="nav" href="#${id}"${active === id ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[id]}</svg>${label}</a>`).join('');
+}
+const statusCls = g => g.status === 'existing' ? 'existing' : g.status === 'next' ? 'next' : '';
+function genreCard(g){
+ return `<a class="card" href="#genre/${g.id}"><div class="card-top"><span class="mono" style="background:${g.color}">${g.initials}</span><div><h3>${esc(g.name)}</h3><p style="margin:0">${esc(g.kind)}</p></div></div><p>${esc(g.summary)}</p><div class="tags">${g.formats.map(f => `<span class="tag">${esc(f)}</span>`).join('')}</div><span class="status ${statusCls(g)}">${esc(g.statusLabel)}</span></a>`;
+}
+const page = {
+ overview(){
+  return `<div class="page-head"><div><h1 tabindex="-1">Studio overview</h1><p class="sub">One platform · one shared production engine · multiple creative genres.</p></div></div>
+  <h2>Productions</h2><div class="grid g3">${GENRES.map(genreCard).join('')}</div>
+  <h2>How work moves through VK Studio</h2>
+  <div class="card"><div class="flow"><span>Idea</span><i>→</i><span>Research</span><i>→</i><span>Script</span><i>→</i><span>Storyboard</span><i>→</i><span>Visual creation</span><i>→</i><span>Editing</span><i>→</i><span>Rendering</span><i>→</i><span>Quality review</span><i>→</i><span>Publishing</span></div>
+  <p class="sub" style="margin-top:12px;font-size:13.5px">Each genre configures this lifecycle with its own prompts, templates and quality rules; the underlying engine modules are shared.</p></div>
+  <h2>Projects</h2><div class="empty">No projects yet. Project records, assets and brand profiles arrive with Phase 4 (storage and project management).</div>`;
+ },
+ productions(){
+  return `<div class="page-head"><div><h1 tabindex="-1">Productions</h1><p class="sub">Seven genres, each a configuration of the shared engine.</p></div></div><div class="grid g3">${GENRES.map(genreCard).join('')}</div>`;
+ },
+ genre(id){
+  const g = GENRES.find(x => x.id === id); if (!g) return page.productions();
+  const b = BRANDS.find(x => x.id === g.brand);
+  return `<a class="back" href="#productions">← All productions</a>
+  <div class="page-head"><div style="display:flex;gap:14px;align-items:center"><span class="mono" style="background:${g.color};width:52px;height:52px;font-size:17px;border-radius:13px">${g.initials}</span><div><h1 tabindex="-1">${esc(g.name)}</h1><p class="sub">${esc(g.kind)} · <span class="status ${statusCls(g)}" style="padding:0">${esc(g.statusLabel)}</span></p></div></div></div>
+  <h2>Production pipeline</h2><ol class="pipe">${g.pipeline.map(s => `<li><span>${esc(s)}</span></li>`).join('')}</ol>
+  <div class="grid g2" style="margin-top:22px">
+   <div class="card"><h3>Quality &amp; guardrails</h3><ul class="list" style="margin-top:12px">${g.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul></div>
+   <div class="card"><h3>Configuration</h3><dl class="kv"><dt>Brand profile</dt><dd>${b ? esc(b.name) : 'Per project / client'}</dd><dt>Output formats</dt><dd>${g.formats.map(esc).join(', ')}</dd><dt>Engine modules</dt><dd>${g.modules.length} of ${MODULES.length} shared modules</dd><dt>Status</dt><dd>${esc(g.statusLabel)}</dd></dl></div>
+  </div>
+  <h2>Shared modules used</h2><div class="tags">${MODULES.map(([m, l]) => `<span class="tag" style="${g.modules.includes(m) ? 'background:var(--accent-soft);color:var(--accent);border-color:transparent;font-weight:600' : 'opacity:.55'}">${esc(l)}</span>`).join('')}</div>
+  <h2>Projects</h2><div class="empty">No projects. Nothing in this genre is connected yet.</div>`;
+ },
+ brands(){
+  return `<div class="page-head"><div><h1 tabindex="-1">Brand profiles</h1><p class="sub">Each brand and client is isolated: its own identity, assets, prompts and approvals.</p></div></div>
+  <div class="grid g2">${BRANDS.map(b => `<div class="card"><div class="card-top"><span class="mono" style="background:${b.color}">${b.initials}</span><div><h3>${esc(b.name)}</h3><p style="margin:0">${esc(b.role)}</p></div></div><dl class="kv"><dt>Audience</dt><dd>${esc(b.audience)}</dd><dt>Voice</dt><dd>${esc(b.voice)}</dd><dt>Assets</dt><dd>${esc(b.assets)}</dd></dl><p style="margin-top:12px">${esc(b.note)}</p></div>`).join('')}</div>`;
+ },
+ engine(){
+  return `<div class="page-head"><div><h1 tabindex="-1">Shared engine</h1><p class="sub">Which reusable modules each production genre draws on. Modules are built once and configured per genre.</p></div></div>
+  <div class="table-wrap"><table><caption class="sr-only">Engine modules used by each genre</caption><thead><tr><th scope="col">Module</th>${GENRES.map(g => `<th scope="col" title="${esc(g.name)}">${g.initials}</th>`).join('')}</tr></thead>
+  <tbody>${MODULES.map(([m, l]) => `<tr><th scope="row">${esc(l)}</th>${GENRES.map(g => `<td>${g.modules.includes(m) ? '<span class="dot" role="img" aria-label="used"></span>' : '<span class="dot off" role="img" aria-label="not used"></span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <p class="sub" style="margin-top:10px;font-size:13px">${GENRES.map(g => `<b>${g.initials}</b> ${esc(g.name)}`).join(' · ')}</p>
+  <h2>Provider adapters</h2>
+  <div class="lanes">
+   <div class="lane"><h4>Language &amp; research</h4><p>Local LLMs via Ollama first; approved external providers later.</p></div>
+   <div class="lane"><h4>Image &amp; video generation</h4><p>Candidates under evaluation (licence, Apple Silicon, memory). Nothing installed.</p></div>
+   <div class="lane"><h4>Voice &amp; speech</h4><p>TTS and speech-recognition candidates under evaluation.</p></div>
+   <div class="lane"><h4>Editing &amp; rendering</h4><p>Existing Brainy Bites Studio 2.0 pipeline to be generalised (Phase 5).</p></div>
+  </div>`;
+ },
+ infra(){
+  const row = (name, role, st) => `<div class="card"><h3>${esc(name)}</h3><p>${esc(role)}</p><span class="status">${esc(st)}</span></div>`;
+  return `<div class="page-head"><div><h1 tabindex="-1">Infrastructure</h1><p class="sub">Storage and processing are interchangeable behind adapters. Nothing below is connected.</p></div></div>
+  <h2>Storage providers</h2><div class="grid g3">
+   ${row('Local SSD', 'Active processing and temporary uploads', 'Planned · Phase 4')}
+   ${row('Google Drive', 'Approved assets, finished outputs and archives — never a render scratch directory', 'Planned · Phase 4')}
+   ${row('Cloud object storage', 'Private customer storage (e.g. Cloudflare R2 or Amazon S3)', 'Planned · Phase 9')}
+  </div>
+  <h2>Processing workers</h2><div class="grid g3">
+   ${row('MacBook Pro M2 Max', 'First development worker (Apple Silicon)', 'Not connected')}
+   ${row('NVIDIA workstation', 'Generative image and video workloads', 'Procurement on hold')}
+   ${row('Cloud GPU workers', 'Burst capacity for heavy renders', 'Future')}
+  </div>
+  <h2>Job lifecycle</h2>
+  <div class="card"><div class="flow"><span>Queued</span><i>→</i><span>Claimed by worker</span><i>→</i><span>Processing</span><i>→</i><span>Quality check</span><i>→</i><span>Human approval</span><i>→</i><span>Delivered / published</span></div>
+  <p class="sub" style="margin-top:12px;font-size:13.5px">Workers fetch authorised jobs over secure outbound connections. The production engine and home network are never exposed to the public website.</p></div>`;
+ }
+};
+function route(){
+ const h = location.hash.slice(1) || 'overview';
+ const [name, arg] = h.split('/');
+ const fn = page[name] ? name : 'overview';
+ $('page').innerHTML = page[fn](arg);
+ $('nav').innerHTML = navHTML(fn === 'genre' ? 'productions' : fn);
+ const t = $('page').querySelector('h1'); document.title = (t ? t.textContent + ' — ' : '') + 'VK Studio Workspace (concept)';
+ window.scrollTo(0, 0);
+ if (route.ran && t) t.focus({preventScroll:true});
+ route.ran = true;
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>

@@ -1,1 +1,30 @@
+# OS / editor
+.DS_Store
+*.swp
+.vscode/
+.idea/
+
+# Secrets and local settings: never commit
 .env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json
+
+# Dependencies and builds (React app, later)
+node_modules/
+dist/
+build/
+.cache/
+__pycache__/
+*.log
+
+# Media: customer photos, exports and large assets stay out of Git
+uploads/
+exports/
+*.mp4
+*.mov
+*.webm
+
+# Approved V5 baseline is kept locally only (contains internal client notes; never edited)
+prototype/reference/
