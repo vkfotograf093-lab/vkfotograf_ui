@@ -1,5 +1,17 @@
 # VK Studio — Progress Log
 
+## 2026-11-28 · Website repo on GitHub
+
+- Project moved from the temporary session folder to `<VKStudio drive>/vkfotograf_ui`.
+- Pushed to **github.com/vkfotograf093-lab/vkfotograf_ui** (public, by founder choice), commit `e31cec0` on `main`,
+  on top of the founder's `.gitignore` commit. 26 files.
+- Before pushing, children's and clients' real names and machine paths were replaced with neutral labels. Full originals
+  are kept off-repo in the VKStudio drive's `internal/` folder. The V5 baseline is local only (git-ignored).
+- Verified on GitHub: only the cleaned commit is published; a fresh clone contains no private names or paths.
+- README states the repo is public for review only (no reuse licence) and must never contain customer photos, secrets or real names.
+
+---
+
 ## 2026-11-28 · V8 — simple 3D homepage
 
 **Founder feedback:** still felt like a marketing website. Make it simple, attractive and 3D like current market sites.
