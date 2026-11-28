@@ -17,9 +17,12 @@ const F = {
  grot:`"Space Grotesk",${IND},"Helvetica Neue",Arial,sans-serif`,
  unb:`"Unbounded",${IND},"Arial Black",sans-serif`,
  play:`"Playfair Display",${IND},Georgia,serif`,
- frak:`"UnifrakturMaguntia",${IND},"Old English Text MT",serif`
+ frak:`"UnifrakturMaguntia",${IND},"Old English Text MT",serif`,
+ cinzel:`"Cinzel","Ramabhadra",${IND},"Trajan Pro",Georgia,serif`,
+ rama:`"Ramabhadra","Cinzel",${IND},Georgia,serif`,
+ vibesTe:`"Great Vibes","Ramabhadra",${IND},cursive`
 };
-const FONT_FACES = ['400 40px Anton','700 40px "Bodoni Moda"','900 40px "Bodoni Moda"','italic 600 40px "Bodoni Moda"','600 40px "Cormorant Garamond"','700 40px "Cormorant Garamond"','italic 500 40px "Cormorant Garamond"','400 40px "Great Vibes"','500 40px "IBM Plex Mono"','400 40px "Space Grotesk"','500 40px "Space Grotesk"','600 40px "Space Grotesk"','700 40px "Space Grotesk"','600 40px Unbounded','800 40px Unbounded','900 40px "Playfair Display"','italic 700 40px "Playfair Display"','400 40px UnifrakturMaguntia'];
+const FONT_FACES = ['400 40px Anton','700 40px "Bodoni Moda"','900 40px "Bodoni Moda"','italic 600 40px "Bodoni Moda"','600 40px "Cormorant Garamond"','700 40px "Cormorant Garamond"','italic 500 40px "Cormorant Garamond"','400 40px "Great Vibes"','500 40px "IBM Plex Mono"','400 40px "Space Grotesk"','500 40px "Space Grotesk"','600 40px "Space Grotesk"','700 40px "Space Grotesk"','600 40px Unbounded','800 40px Unbounded','900 40px "Playfair Display"','italic 700 40px "Playfair Display"','400 40px UnifrakturMaguntia','600 40px Cinzel','700 40px Cinzel','400 40px Ramabhadra'];
 
 /* ---------- maths & colour ---------- */
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -151,6 +154,16 @@ const when = di => [di.long, di.time].filter(Boolean).join('  ·  ');
    COLLECTIONS — add a palette = new design; add a renderer = new vibe.
    ===================================================================== */
 const COLLECTIONS = [
+ /* Premium story template: photoreal FLUX scenes (assets/templates/gopuram) + depth parallax + gold lettering */
+ {id:'gopuram', name:'Gopuram', vibe:'Temple cinematic', premium:true, track:'shehnai', cult:['andhra','tamil','karnataka'], occ:['wedding','engagement','religious'],
+  duration:50, still:22, assets:'assets/templates/gopuram/',
+  scenes:[
+   {k:'s1_courtyard', a:0,  b:9,   cam:{z0:1.05, z1:1.13, zd0:0, zd1:.07, ox0:0, ox1:0, oy0:.004, oy1:-.006}},
+   {k:'s2_signboard', a:9,  b:19,  cam:{z0:1.04, z1:1.08, zd0:0, zd1:.015, ox0:0, ox1:0, oy0:0, oy1:0}, board:[.2, .37, .78, .61]},
+   {k:'s3_golden',    a:19, b:29,  cam:{z0:1.04, z1:1.11, zd0:0, zd1:.05, ox0:-.008, ox1:.008, oy0:0, oy1:0}},
+   {k:'s4_mandap',    a:29, b:40,  cam:{z0:1.05, z1:1.12, zd0:0, zd1:.06, ox0:.006, ox1:-.006, oy0:0, oy1:0}},
+   {k:'s5_arch',      a:40, b:50,  cam:{z0:1.04, z1:1.10, zd0:0, zd1:.05, ox0:0, ox1:0, oy0:.004, oy1:-.004}}],
+  pal:[{name:'Temple Gold', cult:['andhra'], ink:'#fff4dc', board:'#4e2410', ui:['#120c06','#f6e7c4','#e9c27a']}]},
  {id:'cinema', name:'Premiere', vibe:'Cinematic poster', track:'piano', occ:['wedding','engagement','birthday','special','corporate'], pal:[
   {name:'Gold Noir', bg:'#09090b', ink:'#f4efe6', accent:'#e9c47f', accent2:'#8a6a2f', leak:'#ff9a4d', ui:['#0b0b0d','#f4efe6','#e9c47f']},
   {name:'Crimson Night', bg:'#0e0506', ink:'#f7e9e6', accent:'#ff8a7a', accent2:'#9e2a2b', leak:'#ff3b5c', ui:['#120708','#f7e9e6','#ff8a7a']},
@@ -566,8 +579,165 @@ const R = {
  }
 };
 
+/* ---------- Plate: image assets + depth-parallax camera (WebGL, with a 2D zoom fallback) ---------- */
+const Plate = (() => {
+ const imgs = {}; let fire = 0, gl = null, glc = null, prog = null, buf = null, ok;
+ const L = {}, texs = new WeakMap();
+ function img(src){
+  let im = imgs[src];
+  if (!im){ im = imgs[src] = new Image(); im.decoding = 'async';
+   im.onload = () => { clearTimeout(fire); fire = setTimeout(() => window.dispatchEvent(new Event('vk-asset')), 80); };
+   im.src = src; }
+  return im.complete && im.naturalWidth ? im : null;
+ }
+ function initGL(){
+  ok = false;
+  try {
+   glc = document.createElement('canvas'); gl = glc.getContext('webgl', {preserveDrawingBuffer:true, premultipliedAlpha:false, antialias:false});
+   if (!gl) return;
+   const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+   prog = gl.createProgram();
+   gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
+   gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, 'precision mediump float;uniform sampler2D I,Dp;uniform vec2 off,cs,co;uniform float z,zd,dc;varying vec2 v;'+
+    'void main(){vec2 u0=(v-.5)/z+.5;float d=texture2D(Dp,clamp(u0,0.,1.)*cs+co).r;vec2 u=(v-.5)/(z*(1.+zd*d))+.5+off*(d-dc);'+
+    'gl_FragColor=vec4(texture2D(I,clamp(u,0.,1.)*cs+co).rgb,1.);}'));
+   gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error('link');
+   ['I','Dp','off','cs','co','z','zd','dc'].forEach(n => L[n] = gl.getUniformLocation(prog, n)); L.p = gl.getAttribLocation(prog, 'p');
+   buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+   ok = true;
+  } catch(e){ console.warn('Parallax disabled:', e.message); ok = false; }
+ }
+ function tex(im){
+  let t = texs.get(im); if (t) return t;
+  t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+  [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+  [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR));
+  texs.set(im, t); return t;
+ }
+ /* Draws a cover-fitted plate with camera c = {z, zd, ox, oy}; returns false while the image is still loading. */
+ function draw(x, W, H, src, depthSrc, c){
+  const im = img(src); if (!im) return false;
+  const dm = depthSrc ? img(depthSrc) : null;
+  const k = Math.max(W / im.naturalWidth, H / im.naturalHeight), fx = W / (im.naturalWidth * k), fy = H / (im.naturalHeight * k);
+  if (ok === undefined) initGL();
+  if (ok && dm){
+   const pw = x.canvas.width, ph = x.canvas.height;
+   if (glc.width !== pw || glc.height !== ph){ glc.width = pw; glc.height = ph; }
+   gl.viewport(0, 0, pw, ph); gl.useProgram(prog);
+   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex(im)); gl.uniform1i(L.I, 0);
+   gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tex(dm)); gl.uniform1i(L.Dp, 1);
+   gl.uniform2f(L.off, c.ox, c.oy); gl.uniform1f(L.z, c.z); gl.uniform1f(L.zd, c.zd); gl.uniform1f(L.dc, .4);
+   gl.uniform2f(L.cs, fx, fy); gl.uniform2f(L.co, (1 - fx) / 2, (1 - fy) / 2);
+   gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.enableVertexAttribArray(L.p); gl.vertexAttribPointer(L.p, 2, gl.FLOAT, false, 0, 0);
+   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+   x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(glc, 0, 0); x.restore();
+   return true;
+  }
+  const w = im.naturalWidth * k * c.z, h = im.naturalHeight * k * c.z;     // fallback: slow zoom (Ken Burns)
+  x.drawImage(im, (W - w) / 2 - c.ox * W, (H - h) / 2 - c.oy * H, w, h);
+  return true;
+ }
+ /* Maps a point given as a fraction of the plate to output coordinates (zoom only), for text placed on scene objects. */
+ function map(src, W, H, px, py, z){
+  const im = img(src); const iw = im ? im.naturalWidth : 1080, ih = im ? im.naturalHeight : 1890;
+  const k = Math.max(W / iw, H / ih), fx = W / (iw * k), fy = H / (ih * k);
+  const u = (px - (1 - fx) / 2) / fx, v = (py - (1 - fy) / 2) / fy;
+  return [((u - .5) * z + .5) * W, ((v - .5) * z + .5) * H];
+ }
+ return {img, draw, map};
+})();
+
+function goldFill(x, y0, y1){ const g = x.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, '#fff6d6'); g.addColorStop(.42, '#f2c96b'); g.addColorStop(.58, '#c38a2c'); g.addColorStop(1, '#f7dc8c'); return g; }
+function putGold(x, f, X, Y, align = 'center', lh = 1.12){ const h = hOf(f, lh); return put(x, f, X, Y, {align, lh, fill:goldFill(x, Y, Y + h), shadow:{c:'rgba(25,12,0,.8)', dx:0, dy:Math.max(2, f.s * .05)}}); }
+function embers(x, W, H, t, n, seed, a = 1){
+ const r = rng(seed);
+ for (let i = 0; i < n; i++){
+  const x0 = r() * W, sp = 40 + r() * 90, sz = 2 + r() * 4.5, off = r() * H * 1.2, ph = r() * 6.28;
+  const y = H - ((off + t * sp) % (H * 1.2)), xx = x0 + Math.sin(t * .7 + ph) * 30, fl = .5 + .5 * Math.sin(t * 6 + ph);
+  const g = x.createRadialGradient(xx, y, 0, xx, y, sz * 4); g.addColorStop(0, `rgba(255,214,140,${.9 * a * fl})`); g.addColorStop(1, 'rgba(255,140,40,0)');
+  x.fillStyle = g; x.fillRect(xx - sz * 4, y - sz * 4, sz * 8, sz * 8);
+ }
+}
+
+R.gopuram = function(x, W, H, T, D, t){
+ const c = T.c, p = T.p, di = dinfo(D), cx = W / 2, te = D.lang === 'te', story = H > 1500, z = story ? 1 : .86;
+ const SC = c.scenes, dur = c.duration;
+ x.fillStyle = '#0b0805'; x.fillRect(0, 0, W, H);
+ const ease = v => v < .5 ? 2 * v * v : 1 - Math.pow(-2 * v + 2, 2) / 2;
+ const cam = (s, tt) => { const q = ease(clamp((tt - s.a) / (s.b - s.a))), m = s.cam, l = (a, b) => a + (b - a) * q; return {z:l(m.z0, m.z1), zd:l(m.zd0, m.zd1), ox:l(m.ox0, m.ox1), oy:l(m.oy0, m.oy1)}; };
+ const src = s => c.assets + s.k + '.jpg', dep = s => c.assets + s.k + '_depth.png';
+ let i = SC.findIndex(s => t >= s.a && t < s.b); if (i < 0) i = SC.length - 1;
+ const s = SC[i], nx = SC[i + 1], XF = 1.1;
+ const drawn = Plate.draw(x, W, H, src(s), dep(s), cam(s, t));
+ if (!drawn){ const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2a1a0c'); g.addColorStop(1, '#0b0805'); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+ if (nx && t > s.b - XF){ x.save(); x.globalAlpha = clamp((t - (s.b - XF)) / XF); Plate.draw(x, W, H, src(nx), dep(nx), cam(nx, t)); x.restore(); }
+ // cinematic grade: vignette + bottom/top fades for legibility
+ const v = x.createRadialGradient(cx, H * .45, W * .35, cx, H * .5, H * .8); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.55)'); x.fillStyle = v; x.fillRect(0, 0, W, H);
+ // particles per scene
+ if (s.k === 's1_courtyard' || s.k === 's5_arch') embers(x, W, H, t, 38, 11, 1);
+ if (s.k === 's3_golden') petals(x, W, H, t, ['#f39c12', '#f6b93b', '#e67e22', '#ffd36b'], 30, 5);
+ if (s.k === 's2_signboard' || s.k === 's4_mandap'){ const r = rng(8); for (let k = 0; k < 26; k++){ const sx = r() * W, sy = r() * H * .8, ph = r() * 6.28; star4(x, sx, sy, (4 + r() * 9) * Math.abs(Math.sin(t * 1.6 + ph)), 'rgba(255,236,190,.85)'); } }
+ // overlay text for the current scene
+ const oa = clamp((t - s.a - .35) / .9) * clamp((s.b - t - .15) / .6);
+ x.save(); x.globalAlpha = oa; const rise = (1 - oa) * 22;
+ if (s.k === 's1_courtyard'){
+  let y = H * (story ? .065 : .05) + rise;
+  y += putGold(x, fit(x, 'శ్రీరస్తు · శుభమస్తు · అవిఘ్నమస్తు', {fam:F.rama, size:Math.round(44 * z), min:26, w:W * .86, lines:1}), cx, y) + 14;
+  put(x, fit(x, te ? 'పెద్దల ఆశీర్వాదంతో' : (D.eyebrow || 'With the blessings of our elders'), {fam:F.cinzel, wt:600, size:Math.round(28 * z), min:18, w:W * .8, lines:2, up:!te, tr:te ? 0 : .18}), cx, y, {fill:'#f6e7c4', shadow:{c:'rgba(0,0,0,.7)', dx:0, dy:2}});
+ }
+ if (s.k === 's2_signboard'){
+  const cm = cam(s, t), [bx0, by0] = Plate.map(src(s), W, H, s.board[0], s.board[1], cm.z), [bx1, by1] = Plate.map(src(s), W, H, s.board[2], s.board[3], cm.z);
+  const bw = bx1 - bx0, bh = by1 - by0, ink = p.board;
+  const items = [
+   {text:te ? 'శుభ వివాహ' : 'The', o:{fam:te ? F.rama : F.cinzel, wt:600, size:Math.round(bh * .12), min:16, w:bw * .8, lines:1, up:!te, tr:te ? 0 : .25}, fill:ink, gap:bh * .03},
+   {text:te ? 'ఆహ్వానం' : 'Wedding', o:{fam:te ? F.rama : F.cinzel, wt:700, size:Math.round(bh * .26), min:24, w:bw * .86, lines:1, up:!te, tr:te ? 0 : .06}, fill:ink, gap:bh * .02},
+   {text:te ? '' : 'Invitation', o:{fam:F.cinzel, wt:700, size:Math.round(bh * .2), min:20, w:bw * .86, lines:1, up:true, tr:.12}, fill:ink, gap:bh * .05},
+   {h:Math.max(10, bh * .05), gap:bh * .04, draw:(y0, hh) => { const yy = y0 + hh / 2, mx = (bx0 + bx1) / 2; x.strokeStyle = ink; x.lineWidth = 2; x.beginPath(); x.moveTo(mx - bw * .22, yy); x.lineTo(mx + bw * .22, yy); x.stroke(); x.fillStyle = ink; x.beginPath(); x.moveTo(mx, yy - 7); x.lineTo(mx + 7, yy); x.lineTo(mx, yy + 7); x.lineTo(mx - 7, yy); x.fill(); }},
+   {text:D.title, o:{fam:te ? F.vibesTe : F.vibes, size:Math.round(bh * .18), min:20, w:bw * .84, lines:1}, fill:ink}];
+  x.save(); x.shadowColor = 'rgba(255,248,230,.55)'; x.shadowOffsetY = 1.5; stack(x, 99, items, {top:by0 + bh * .06, bottom:by1 - bh * .06, cx:(bx0 + bx1) / 2}); x.restore();
+ }
+ if (s.k === 's3_golden'){
+  let y = H * (story ? .14 : .1) + rise;
+  const nf = fit(x, D.title, {fam:te ? F.vibesTe : F.vibes, size:Math.round(150 * z), min:64, w:W * .88, lines:2});
+  y += putGold(x, nf, cx, y, 'center', 1.08) + 18;
+  if (D.message) put(x, fit(x, D.message, {fam:te ? F.rama : F.cinzel, wt:600, size:Math.round(36 * z), min:22, w:W * .82, lines:3, up:false}), cx, y, {lh:1.3, fill:'#fff1d0', shadow:{c:'rgba(40,20,0,.75)', dx:0, dy:2}});
+ }
+ if (s.k === 's4_mandap'){
+  const evs = (D.events && D.events.length ? D.events : [{name:te ? 'ముహూర్తం' : 'Muhurtham', date:D.date, time:D.time, venue:D.venue}]).slice(0, 4);
+  const top = H * (story ? .52 : .46), pw = W * .86, px = cx - pw / 2;
+  const rows = evs.length, ph = (story ? 150 : 120) + rows * (story ? 92 : 78);
+  x.save(); x.globalAlpha *= .82; rr(x, px, top, pw, ph, 28); const bgp = x.createLinearGradient(0, top, 0, top + ph); bgp.addColorStop(0, 'rgba(20,10,4,.82)'); bgp.addColorStop(1, 'rgba(10,5,2,.9)'); x.fillStyle = bgp; x.fill(); x.restore();
+  x.save(); x.globalAlpha = oa; x.strokeStyle = 'rgba(233,194,122,.7)'; x.lineWidth = 2; rr(x, px + 10, top + 10, pw - 20, ph - 20, 22); x.stroke();
+  let y = top + 34;
+  y += putGold(x, fit(x, te ? 'శుభ ముహూర్తం' : 'Muhurtham', {fam:te ? F.rama : F.cinzel, wt:700, size:Math.round(48 * z), min:28, w:pw * .8, lines:1, up:!te, tr:te ? 0 : .12}), cx, y) + 18;
+  for (const e of evs){
+   const ed = dinfo({date:e.date, time:e.time, lang:D.lang});
+   put(x, fit(x, e.name, {fam:te ? F.rama : F.cinzel, wt:700, size:Math.round(32 * z), min:20, w:pw * .8, lines:1, up:!te, tr:te ? 0 : .08}), cx, y, {fill:'#f2c96b'}); y += 40 * z;
+   put(x, fit(x, [ed.long, ed.time].filter(Boolean).join('  ·  ') + (e.venue ? '  ·  ' + e.venue : ''), {fam:F.corm, wt:600, size:Math.round(28 * z), min:18, w:pw * .86, lines:1}), cx, y, {fill:'#fff1d0'}); y += (story ? 52 : 40);
+  }
+  x.restore();
+ }
+ if (s.k === 's5_arch'){
+  let y = H * (story ? .24 : .2) + rise;
+  y += putGold(x, fit(x, 'Save the Date', {fam:F.vibes, size:Math.round(128 * z), min:60, w:W * .66, lines:2}), cx, y, 'center', 1.0) + 16;
+  if (di.ok) y += putGold(x, fit(x, di.dots, {fam:F.cinzel, wt:700, size:Math.round(64 * z), min:34, w:W * .62, lines:1, tr:.04}), cx, y) + 18;
+  y += put(x, fit(x, te ? 'మీ రాకకై ఎదురుచూస్తూ' : 'We look forward to celebrating with you', {fam:te ? F.rama : F.corm, wt:600, it:!te, size:Math.round(34 * z), min:20, w:W * .6, lines:2}), cx, y, {lh:1.25, fill:'#fff1d0', shadow:{c:'rgba(0,0,0,.7)', dx:0, dy:2}}) + 26;
+  if (D.host){
+   y += put(x, fit(x, te ? 'ఆహ్వానించువారు' : 'With love', {fam:te ? F.rama : F.cinzel, wt:600, size:Math.round(26 * z), min:16, w:W * .6, lines:1, up:!te, tr:te ? 0 : .22}), cx, y, {fill:'#e9c27a'}) + 8;
+   const hs = String(D.host).replace(/^\s*with love,?\s*/i, ''), hn = hs.charAt(0).toUpperCase() + hs.slice(1);
+  put(x, fit(x, hn, {fam:te ? F.rama : F.corm, wt:600, size:Math.round(32 * z), min:18, w:W * .62, lines:2}), cx, y, {lh:1.2, fill:'#fff1d0', shadow:{c:'rgba(0,0,0,.7)', dx:0, dy:2}});
+  }
+ }
+ x.restore();
+ grain(x, W, H, .05);
+ if (t < .8){ x.fillStyle = `rgba(0,0,0,${1 - t / .8})`; x.fillRect(0, 0, W, H); }      // fade in from black
+ if (t > dur - .8){ x.fillStyle = `rgba(0,0,0,${(t - (dur - .8)) / .8})`; x.fillRect(0, 0, W, H); } // fade out before the loop
+};
+
 function renderInvite(cv, T, D, t, fmt){
  const f = FMT[fmt] || FMT.story, x = cv.getContext('2d'), s = cv.width / f.w; if (!(t >= 0)) t = 0;
+ if (T.c.duration) t = t % T.c.duration;      // story templates loop
  x.save(); x.setTransform(s, 0, 0, s, 0, 0); x.globalAlpha = 1; x.imageSmoothingQuality = 'high';
  try { R[T.col](x, f.w, f.h, T, D, t); }
  catch(e){ x.setTransform(s, 0, 0, s, 0, 0); x.fillStyle = '#222'; x.fillRect(0, 0, f.w, f.h); x.fillStyle = '#fff'; x.font = '40px sans-serif'; x.fillText('Render error', 60, 120); console.error(e); }

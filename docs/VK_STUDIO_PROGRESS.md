@@ -1,5 +1,36 @@
 # VK Studio — Progress Log
 
+## 2026-11-28 (night) · Gopuram Cinematic, first premium Telugu story template
+
+**Built (`prototype/VK_Studio_v9.html`, source `prototype/src/VK_Studio_v9.src.html`; V8 kept for comparison):**
+- **5 photoreal temple scenes** made locally with FLUX.1-schnell, upscaled, plus depth maps
+  (`prototype/assets/templates/gopuram/`, provenance in `ASSETS.md`).
+- **Camera-motion layer** in the engine (`Plate` in `invite-engine.js`): WebGL depth parallax (slow push-ins and drifts),
+  falls back to a plain slow zoom if WebGL is unavailable. Images load once and the page repaints when they arrive.
+- **Template `gopuram`** (first in the gallery, Premium badge), 50 s, loops:
+  1. Courtyard with lamps: "శ్రీరస్తు · శుభమస్తు · అవిఘ్నమస్తు" + blessing line, floating embers.
+  2. Marigold signboard: "శుభ వివాహ ఆహ్వానం" / "The Wedding Invitation" + names, lettered onto the board and tracking the camera.
+  3. Golden-hour gopuram: gold script names + message, falling marigold petals.
+  4. Mandap: "శుభ ముహూర్తం" panel with up to 4 events (culture ceremonies from the form).
+  5. Stone arch with diyas: "Save the Date", date, closing line, hosts ("ఆహ్వానించువారు").
+  - 1 s crossfades, fade in/out, vignette and grain. Fonts added: Cinzel and Ramabhadra (Google Fonts, OFL).
+- V9 app: gopuram leads the 3D ring and the Wedding tile; video export uses the template length (50 s instead of 8 s).
+- The engine change also rebuilt V7/V8, so Gopuram appears in their galleries too (without the new fonts).
+
+**Tests (built-in Chromium):** all 5 scenes render in Telugu and English; board text sits inside the board; the camera
+moves (pixels change over time); no console errors; gallery card + Premium badge OK; editor export produced a
+**50 s MP4 with music (2.7 MB)**.
+
+**Known issues / not verified:**
+- The exported MP4 was not opened and watched; the small size may mean dropped frames while the browser pane was hidden.
+- Event names come from the culture data in English (e.g. "Pellikuthuru"); Telugu-script names need the phrase library.
+- Telugu lines are placeholders pending native-speaker review. Music is still our synthesised track (D-041).
+- Premium is a label only: no payment (by rule).
+
+**Next:** founder review of the Gopuram preview → then V9 IA (separate Invitations / Photo pages), Telugu Classic renderer.
+
+---
+
 ## 2026-11-28 · Website repo on GitHub
 
 - Project moved from the temporary session folder to `<VKStudio drive>/vkfotograf_ui`.
